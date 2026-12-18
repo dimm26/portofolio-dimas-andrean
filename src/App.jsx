@@ -27,6 +27,7 @@ import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
 import {
   CommandPalette,
+  CustomCursor,
   FloatingDocks,
   ScrollProgressBar,
   ShortcutsModal,
@@ -39,6 +40,8 @@ const SECTION_IDS = [
   'expertise',
   'highlights',
   'gallery',
+  'journey-stack',
+  'events-milestones',
   'credentials',
   'resume',
   'contact',
@@ -149,6 +152,7 @@ export default function App() {
       </a>
 
       <ScrollProgressBar />
+      <CustomCursor />
       <Preloader ownerName={PROFILE.name} />
 
       <AnimatePresence>
@@ -213,7 +217,7 @@ export default function App() {
 
         <JourneyStackSection items={JOURNEY_STACK} />
 
-        <SectionDivider label="06 · EVENTS" />
+        <SectionDivider label="06 · GALLERY" />
         <EventsMilestonesSection
           items={EVENTS_MILESTONES}
           profile={PROFILE}

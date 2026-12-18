@@ -1,5 +1,68 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { AnimatePresence, motion, useScroll } from 'framer-motion';
+import { AnimatePresence, motion, useMotionValue, useReducedMotion, useScroll, useSpring } from 'framer-motion';
+
+export function CustomCursor() {
+  const prefersReduced = useReducedMotion();
+  const [visible, setVisible] = useState(false);
+  const [hovering, setHovering] = useState(false);
+
+  const mouseX = useMotionValue(-100);
+  const mouseY = useMotionValue(-100);
+
+  const ringX = useSpring(mouseX, { stiffness: 320, damping: 28, mass: 0.45 });
+  const ringY = useSpring(mouseY, { stiffness: 320, damping: 28, mass: 0.45 });
+
+  useEffect(() => {
+    if (prefersReduced || window.matchMedia('(pointer: coarse)').matches) return;
+
+    const onMove = (e) => {
+      mouseX.set(e.clientX);
+      mouseY.set(e.clientY);
+      setVisible(true);
+    };
+
+    const onOver = (e) => {
+      const target = e.target.closest('a, button, [role="button"], input, textarea');
+      setHovering(Boolean(target));
+    };
+
+    const onLeave = () => setVisible(false);
+
+    window.addEventListener('pointermove', onMove, { passive: true });
+    document.addEventListener('pointerover', onOver, { passive: true });
+    document.addEventListener('mouseleave', onLeave);
+
+    return () => {
+      window.removeEventListener('pointermove', onMove);
+      document.removeEventListener('pointerover', onOver);
+      document.removeEventListener('mouseleave', onLeave);
+    };
+  }, [prefersReduced, mouseX, mouseY]);
+
+  if (prefersReduced) return null;
+
+  return (
+    <motion.div
+      aria-hidden="true"
+      style={{
+        x: ringX,
+        y: ringY,
+        translateX: '-50%',
+        translateY: '-50%',
+      }}
+      animate={{
+        opacity: visible ? 1 : 0,
+        scale: hovering ? 1.35 : 1,
+      }}
+      transition={{ duration: 0.18 }}
+      className={`pointer-events-none fixed left-0 top-0 z-[9998] hidden h-9 w-9 rounded-full border transition-colors duration-200 md:block ${
+        hovering
+          ? 'border-[var(--accent)] bg-[var(--accent)]/10'
+          : 'border-[var(--text)]/30 bg-[var(--text)]/[0.04]'
+      }`}
+    />
+  );
+}
 
 export function ScrollProgressBar() {
   const { scrollYProgress } = useScroll();
@@ -103,11 +166,13 @@ export function CommandPalette({ open, onClose, profile, onToggleTheme }) {
     const jump = (sel) => () => document.querySelector(sel)?.scrollIntoView({ behavior: 'smooth' });
     return [
       { label: 'Jump to Home', meta: 'SECTION', run: jump('#home') },
-      { label: 'Jump to Work', meta: 'SECTION', run: jump('#work') },
+      { label: 'Jump to Featured Projects', meta: 'SECTION', run: jump('#work') },
       { label: 'Jump to Tech Stack', meta: 'SECTION', run: jump('#stack') },
-      { label: 'Jump to Expertise', meta: 'SECTION', run: jump('#expertise') },
-      { label: 'Jump to Highlights', meta: 'SECTION', run: jump('#highlights') },
-      { label: 'Jump to About / Pass', meta: 'SECTION', run: jump('#gallery') },
+      { label: 'Jump to Tools & Technologies', meta: 'SECTION', run: jump('#expertise') },
+      { label: 'Jump to Workflow & Ideas', meta: 'SECTION', run: jump('#highlights') },
+      { label: 'Jump to About & ID Pass', meta: 'SECTION', run: jump('#gallery') },
+      { label: 'Jump to Education & Highlights', meta: 'SECTION', run: jump('#journey-stack') },
+      { label: 'Jump to Visual Gallery', meta: 'SECTION', run: jump('#events-milestones') },
       { label: 'Jump to Credentials', meta: 'SECTION', run: jump('#credentials') },
       { label: 'Jump to Resume', meta: 'SECTION', run: jump('#resume') },
       { label: 'Jump to Contact', meta: 'SECTION', run: jump('#contact') },

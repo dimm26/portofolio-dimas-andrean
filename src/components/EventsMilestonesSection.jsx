@@ -196,16 +196,16 @@ function EventCard({ item, index, onInspect }) {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/95 via-black/45 to-transparent"
       />
-      <div className="absolute inset-x-0 bottom-0 p-5 text-zinc-100">
-        <div className="mb-1 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-zinc-300/80">
+      <div className="absolute inset-x-0 bottom-0 flex flex-col gap-1.5 p-6 text-zinc-100">
+        <div className="font-mono text-[0.62rem] uppercase tracking-[0.14em] text-zinc-300/80">
           {item.category}
         </div>
-        <h3 className="mb-1.5 font-serif text-[1.35rem] italic font-normal leading-tight">
+        <h3 className="font-serif text-[1.35rem] italic font-normal leading-snug">
           {item.title}
         </h3>
-        <div className="font-mono text-[0.66rem] text-zinc-300/85">
+        <div className="pt-0.5 font-mono text-[0.66rem] text-zinc-300/85">
           Press Enter or click to inspect ↗
         </div>
       </div>
@@ -253,17 +253,17 @@ export default function EventsMilestonesSection({ items, profile }) {
             className="w-full max-w-[380px] rounded-[22px] border border-white/15 bg-[#121216]/95 p-7 text-center text-zinc-100 shadow-[0_24px_64px_rgba(0,0,0,0.75)] backdrop-blur-md sm:p-8"
           >
             <div className="mb-3 font-mono text-[0.72rem] font-medium uppercase tracking-[0.16em] text-zinc-400">
-              EVENTS &amp; MILESTONES GALLERY
+              VISUAL ARCHIVE · FRAMES
             </div>
             <h2 className="mb-4 text-[clamp(2.2rem,4vw,3rem)] font-normal leading-[1.02] tracking-[-0.02em] text-zinc-100">
-              Events &amp;
+              Visual
               <br />
-              <span className="serif-italic">milestones</span>
+              <span className="serif-italic">gallery</span>
             </h2>
 
             <p className="mb-5 text-[0.84rem] leading-[1.65] text-zinc-400">
-              Moments from workshops, community meetups, Informatics showcases, and engineering
-              milestones. Scroll or use{' '}
+              A curated visual archive of moments, campus showcases, workshops, and behind-the-scenes
+              snapshots. Scroll or use{' '}
               <kbd className="rounded border border-white/20 px-1 font-mono text-[0.72rem] text-zinc-200">
                 Tab
               </kbd>{' '}
@@ -327,7 +327,7 @@ export default function EventsMilestonesSection({ items, profile }) {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 12, scale: 0.98 }}
               transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-              className="no-scrollbar relative grid max-h-[88vh] w-full max-w-[740px] overflow-y-auto overscroll-contain rounded-[var(--radius-lg)] border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--text)] shadow-[var(--shadow-lg)]"
+              className="no-scrollbar relative flex max-h-[88vh] w-full max-w-[740px] flex-col overflow-y-auto overscroll-contain rounded-[var(--radius-lg)] border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--text)] shadow-[var(--shadow-lg)]"
             >
               <button
                 type="button"
@@ -338,7 +338,7 @@ export default function EventsMilestonesSection({ items, profile }) {
                 ✕
               </button>
 
-              <div className="aspect-[16/9] w-full overflow-hidden border-b border-[var(--border)] bg-[var(--bg-subtle)]">
+              <div className="h-[clamp(220px,42vh,380px)] w-full shrink-0 overflow-hidden border-b border-[var(--border)] bg-[var(--bg-subtle)]">
                 <img
                   src={selectedEvent.image}
                   alt={selectedEvent.title}
@@ -346,10 +346,10 @@ export default function EventsMilestonesSection({ items, profile }) {
                 />
               </div>
 
-              <div className="grid gap-4 p-6 sm:p-8">
+              <div className="flex flex-col gap-5 p-7 sm:p-9">
                 <div className="flex flex-wrap items-start justify-between gap-4">
-                  <div>
-                    <div className="mono-label mb-1.5">{selectedEvent.category}</div>
+                  <div className="space-y-1.5">
+                    <div className="mono-label">{selectedEvent.category}</div>
                     <h3
                       id="eventModalTitle"
                       className="font-serif text-[clamp(1.65rem,3vw,2.2rem)] italic font-normal leading-tight"

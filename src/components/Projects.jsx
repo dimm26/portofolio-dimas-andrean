@@ -372,17 +372,19 @@ export default function Projects({ projects, onSelectProject }) {
                 />
               </div>
 
-              <div className="flex flex-1 flex-col gap-3 p-[22px]">
+              <div className="flex flex-1 flex-col gap-3.5 p-6">
                 <div className="flex items-start justify-between gap-3">
-                  <h3 className="text-[1.15rem] font-semibold leading-[1.3]">{p.title}</h3>
+                  <h3 className="text-[1.15rem] font-semibold leading-[1.35]">{p.title}</h3>
                   <span className="font-mono text-[0.72rem] text-[var(--text-muted)]">
                     {p.year}
                   </span>
                 </div>
 
-                <p className="flex-1 text-[0.88rem] text-[var(--text-secondary)]">{p.summary}</p>
+                <p className="flex-1 text-[0.88rem] leading-relaxed text-[var(--text-secondary)]">
+                  {p.summary}
+                </p>
 
-                <div className="flex flex-wrap gap-1.5">
+                <div className="flex flex-wrap gap-1.5 pt-1">
                   {p.tags.map((t) => (
                     <span
                       key={t}
@@ -393,7 +395,7 @@ export default function Projects({ projects, onSelectProject }) {
                   ))}
                 </div>
 
-                <div className="flex flex-wrap gap-3.5 border-t border-[var(--border-subtle)] pt-2 font-mono text-[0.74rem]">
+                <div className="flex flex-wrap gap-4 border-t border-[var(--border-subtle)] pt-3 font-mono text-[0.74rem]">
                   <button
                     type="button"
                     onClick={() => onSelectProject(p.id)}

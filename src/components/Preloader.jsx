@@ -17,17 +17,18 @@ export default function Preloader({ ownerName, onDone }) {
       return () => clearTimeout(t);
     }
 
-    const t1 = setTimeout(() => setWordIdx(1), 650);
-    const t2 = setTimeout(() => setWordIdx(2), 1350);
+    const totalDuration = 3600;
+    const t1 = setTimeout(() => setWordIdx(1), 1100);
+    const t2 = setTimeout(() => setWordIdx(2), 2250);
     const tEnd = setTimeout(() => {
       setHidden(true);
       onDone?.();
-    }, 2200);
+    }, totalDuration);
 
     const start = performance.now();
     let rafId;
     const tick = (now) => {
-      const p = Math.min((now - start) / 2200, 1);
+      const p = Math.min((now - start) / totalDuration, 1);
       const eased = 1 - Math.pow(1 - p, 2);
       setProgress(Math.round(eased * 100));
       if (p < 1) rafId = requestAnimationFrame(tick);
@@ -89,19 +90,26 @@ export default function Preloader({ ownerName, onDone }) {
                 </motion.span>
               </AnimatePresence>
             </div>
-            <div className="h-px w-40 overflow-hidden bg-[var(--border)]">
-              <div
-                className="h-full bg-[var(--text)] transition-[width] duration-75 ease-linear"
-                style={{ width: `${progress}%` }}
-              />
-            </div>
           </div>
 
-          <div className="flex items-end justify-between gap-4">
-            <span className="mono-label">LOADING INTERACTIVE EXPERIENCE</span>
-            <span className="font-serif text-[clamp(2.2rem,5vw,3.6rem)] leading-[0.9] tracking-[-0.03em] text-[var(--text)] tabular-nums">
-              {String(progress).padStart(3, '0')}
-            </span>
+          <div className="flex flex-col gap-3">
+            <div className="flex items-end justify-between gap-4">
+              <span className="mono-label">LOADING INTERACTIVE EXPERIENCE</span>
+              <span className="font-serif text-[clamp(2.2rem,5vw,3.6rem)] leading-[0.9] tracking-[-0.03em] text-[var(--text)] tabular-nums">
+                {String(progress).padStart(3, '0')}
+              </span>
+            </div>
+
+            <div className="h-[3px] w-full overflow-hidden rounded-full bg-[var(--border)]">
+              <div
+                className="h-full rounded-full transition-[width] duration-75 ease-linear"
+                style={{
+                  width: `${progress}%`,
+                  background: 'linear-gradient(90deg, #065f46 0%, #10b981 55%, #6ee7b7 100%)',
+                  boxShadow: '0 0 12px rgba(16, 185, 129, 0.55)',
+                }}
+              />
+            </div>
           </div>
         </motion.div>
       )}

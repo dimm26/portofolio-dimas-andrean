@@ -215,28 +215,39 @@ function Band({ profile, flipSignal, onFlipStateChange }) {
   const dir = useMemo(() => new THREE.Vector3(), []);
   const tanVec = useMemo(() => new THREE.Vector3(), []);
   const widthVec = useMemo(() => new THREE.Vector3(), []);
+  const normVec = useMemo(() => new THREE.Vector3(), []);
   const upAxis = useMemo(() => new THREE.Vector3(0, 1, 0), []);
 
   const SEGMENTS = 32;
   const ribbonGeo = useMemo(() => {
+    // 4-sided 3D extruded strap (5 verts per ring for seamless UV wrap around edges)
     const geo = new THREE.BufferGeometry();
-    const positions = new Float32Array((SEGMENTS + 1) * 2 * 3);
-    const uvs = new Float32Array((SEGMENTS + 1) * 2 * 2);
+    const ringVerts = 5;
+    const positions = new Float32Array((SEGMENTS + 1) * ringVerts * 3);
+    const uvs = new Float32Array((SEGMENTS + 1) * ringVerts * 2);
     const indices = [];
 
     for (let i = 0; i <= SEGMENTS; i++) {
       const t = i / SEGMENTS;
-      uvs[i * 4 + 0] = t * 2.5;
-      uvs[i * 4 + 1] = 0;
-      uvs[i * 4 + 2] = t * 2.5;
-      uvs[i * 4 + 3] = 1;
+      const u = t * 2.5;
+      // UV v-coords: 0 (FL), 1 (FR), 1 (BR), 0 (BL), 0 (FL wrap)
+      const vs = [0, 1, 1, 0, 0];
+      for (let k = 0; k < ringVerts; k++) {
+        const uvIdx = (i * ringVerts + k) * 2;
+        uvs[uvIdx] = u;
+        uvs[uvIdx + 1] = vs[k];
+      }
 
       if (i < SEGMENTS) {
-        const a = i * 2;
-        const b = a + 1;
-        const c = a + 2;
-        const d = a + 3;
-        indices.push(a, b, c, b, d, c);
+        const rowA = i * ringVerts;
+        const rowB = (i + 1) * ringVerts;
+        for (let k = 0; k < 4; k++) {
+          const a = rowA + k;
+          const b = rowA + k + 1;
+          const c = rowB + k;
+          const d = rowB + k + 1;
+          indices.push(a, c, b, b, c, d);
+        }
       }
     }
 
@@ -339,6 +350,8 @@ function Band({ profile, flipSignal, onFlipStateChange }) {
       const posAttr = geo.attributes.position;
       if (!posAttr) return;
 
+      const halfThick = 0.024;
+
       for (let i = 0; i <= SEGMENTS; i++) {
         const t = i / SEGMENTS;
         // Natural taper: wider at top (0.28) narrowing cleanly into the metal clasp (0.16)
@@ -355,20 +368,22 @@ function Band({ profile, flipSignal, onFlipStateChange }) {
         const twist = euler.y * smoothT;
 
         widthVec.set(1, 0, 0).applyAxisAngle(tanVec, twist).normalize();
+        normVec.crossVectors(widthVec, tanVec).normalize();
 
-        const idx = i * 2;
-        posAttr.setXYZ(
-          idx,
-          pt.x - widthVec.x * halfWidth,
-          pt.y - widthVec.y * halfWidth,
-          pt.z - widthVec.z * halfWidth
-        );
-        posAttr.setXYZ(
-          idx + 1,
-          pt.x + widthVec.x * halfWidth,
-          pt.y + widthVec.y * halfWidth,
-          pt.z + widthVec.z * halfWidth
-        );
+        const wx = widthVec.x * halfWidth;
+        const wy = widthVec.y * halfWidth;
+        const wz = widthVec.z * halfWidth;
+        const nx = normVec.x * halfThick;
+        const ny = normVec.y * halfThick;
+        const nz = normVec.z * halfThick;
+
+        const base = i * 5;
+        // 0: Front-Left, 1: Front-Right, 2: Back-Right, 3: Back-Left, 4: Front-Left wrap
+        posAttr.setXYZ(base + 0, pt.x - wx + nx, pt.y - wy + ny, pt.z - wz + nz);
+        posAttr.setXYZ(base + 1, pt.x + wx + nx, pt.y + wy + ny, pt.z + wz + nz);
+        posAttr.setXYZ(base + 2, pt.x + wx - nx, pt.y + wy - ny, pt.z + wz - nz);
+        posAttr.setXYZ(base + 3, pt.x - wx - nx, pt.y - wy - ny, pt.z - wz - nz);
+        posAttr.setXYZ(base + 4, pt.x - wx + nx, pt.y - wy + ny, pt.z - wz + nz);
       }
 
       posAttr.needsUpdate = true;
@@ -481,22 +496,30 @@ function Band({ profile, flipSignal, onFlipStateChange }) {
               />
             </mesh>
 
-            {/* Metal Clasp & Ring */}
-            <mesh position={[0, 0.67, 0]}>
-              <boxGeometry args={[0.14, 0.11, 0.05]} />
-              <meshStandardMaterial color="#a1a1aa" metalness={0.88} roughness={0.22} />
-            </mesh>
-            <mesh position={[0, 0.6, 0]} rotation={[0, Math.PI / 2, 0]}>
-              <torusGeometry args={[0.045, 0.01, 12, 24]} />
-              <meshStandardMaterial color="#d4d4d8" metalness={0.9} roughness={0.18} />
+            {/* 3D Metal Clasp Assembly & Ring */}
+            <RoundedBox args={[0.17, 0.045, 0.062]} radius={0.012} smoothness={3} position={[0, 0.72, 0]}>
+              <meshStandardMaterial color="#71717a" metalness={0.9} roughness={0.25} />
+            </RoundedBox>
+            <RoundedBox args={[0.14, 0.095, 0.052]} radius={0.015} smoothness={3} position={[0, 0.665, 0]}>
+              <meshStandardMaterial color="#a1a1aa" metalness={0.92} roughness={0.2} />
+            </RoundedBox>
+            <mesh position={[0, 0.605, 0]} rotation={[0, Math.PI / 2, 0]}>
+              <torusGeometry args={[0.046, 0.011, 14, 28]} />
+              <meshStandardMaterial color="#e4e4e7" metalness={0.95} roughness={0.16} />
             </mesh>
           </group>
         </RigidBody>
       </group>
 
-      {/* Single-mesh Matte Fabric Lanyard (consistent shading on both halves of the fold) */}
+      {/* Solid 3D Extruded Lanyard Strap (closed 3D cross-section with FrontSide shading) */}
       <mesh ref={band} geometry={ribbonGeo}>
-        <meshBasicMaterial map={strapTex} side={THREE.DoubleSide} />
+        <meshStandardMaterial
+          map={strapTex}
+          roughness={0.78}
+          metalness={0.12}
+          envMapIntensity={0.42}
+          side={THREE.FrontSide}
+        />
       </mesh>
     </>
   );

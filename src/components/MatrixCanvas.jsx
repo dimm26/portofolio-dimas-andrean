@@ -21,8 +21,8 @@ export default function MatrixCanvas({ theme, overdrive }) {
 
     const chars = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ$#@*+-/<>[]{}():;,.';
     const fontSize = 11;
-    const cellW = 20;
-    const cellH = 22;
+    const cellW = 18;
+    const cellH = 20;
 
     let cols = 0;
     let rows = 0;
@@ -40,9 +40,9 @@ export default function MatrixCanvas({ theme, overdrive }) {
       cells = Array.from({ length: cols * rows }, () => ({
         char: chars[Math.floor(Math.random() * chars.length)],
         phase: Math.random() * Math.PI * 2,
-        speed: 0.018 + Math.random() * 0.032,
-        visible: Math.random() > 0.28,
-        bright: Math.random() > 0.88,
+        speed: 0.038 + Math.random() * 0.055,
+        visible: Math.random() > 0.16,
+        bright: Math.random() > 0.82,
       }));
     }
 
@@ -83,7 +83,7 @@ export default function MatrixCanvas({ theme, overdrive }) {
       }
       rafId = requestAnimationFrame(drawFrame);
       const isOverdrive = overdriveRef.current;
-      const interval = isOverdrive ? 34 : 52;
+      const interval = isOverdrive ? 28 : 38;
       if (now - lastFrame < interval) return;
       lastFrame = now;
 
@@ -92,7 +92,8 @@ export default function MatrixCanvas({ theme, overdrive }) {
       ctx.textBaseline = 'top';
 
       const rgb = getBaseRGB();
-      const baseMax = isOverdrive ? 0.45 : themeRef.current === 'dark' ? 0.16 : 0.18;
+      const baseMax = isOverdrive ? 0.5 : themeRef.current === 'dark' ? 0.22 : 0.24;
+      const timeSec = now * 0.0018;
 
       for (let r = 0; r < rows; r++) {
         const baseY = r * cellH;
@@ -101,12 +102,12 @@ export default function MatrixCanvas({ theme, overdrive }) {
           if (!cell?.visible) continue;
 
           cell.phase += isOverdrive ? cell.speed * 2.2 : cell.speed;
-          if (Math.random() < (isOverdrive ? 0.035 : 0.008)) {
+          if (Math.random() < (isOverdrive ? 0.09 : 0.045)) {
             cell.char = chars[Math.floor(Math.random() * chars.length)];
           }
 
-          const wave = (Math.sin(cell.phase) + 1) * 0.5;
-          let alpha = (cell.bright ? 0.07 : 0.02) + wave * baseMax;
+          const wave = (Math.sin(cell.phase + r * 0.18 - timeSec) + 1) * 0.5;
+          let alpha = (cell.bright ? 0.09 : 0.025) + wave * baseMax;
           let x = c * cellW + 3;
           let y = baseY + 3;
 

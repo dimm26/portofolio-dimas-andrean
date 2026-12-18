@@ -3,11 +3,12 @@ import { AnimatePresence, motion } from 'framer-motion';
 
 const NAV_LINKS = [
   { href: '#home', label: 'Home' },
-  { href: '#work', label: 'Work' },
+  { href: '#work', label: 'Projects' },
   { href: '#stack', label: 'Tech Stack' },
-  { href: '#expertise', label: 'Expertise' },
-  { href: '#highlights', label: 'Highlights' },
-  { href: '#gallery', label: 'Gallery' },
+  { href: '#expertise', label: 'Tools' },
+  { href: '#highlights', label: 'Workflow' },
+  { href: '#gallery', label: 'About' },
+  { href: '#events-milestones', label: 'Gallery' },
   { href: '#credentials', label: 'Credentials' },
   { href: '#resume', label: 'Resume' },
 ];
@@ -39,15 +40,17 @@ export default function Navbar({ activeSection, theme, onToggleTheme, email, onO
             </svg>
           </a>
 
-          <div className="relative hidden items-center md:flex">
+          <div className="relative hidden items-center lg:flex">
             {NAV_LINKS.map((item) => {
-              const isActive = `#${activeSection}` === item.href;
+              const normalizedActive =
+                activeSection === 'journey-stack' ? 'gallery' : activeSection;
+              const isActive = `#${normalizedActive}` === item.href;
               return (
                 <a
                   key={item.href}
                   href={item.href}
                   onClick={(e) => scrollTo(e, item.href)}
-                  className={`relative z-10 rounded-full px-3 py-1.5 text-[0.78rem] font-medium transition-colors ${
+                  className={`relative z-10 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[0.76rem] font-medium transition-colors ${
                     isActive
                       ? 'text-[var(--text)]'
                       : 'text-[var(--text-secondary)] hover:text-[var(--text)]'
@@ -89,7 +92,7 @@ export default function Navbar({ activeSection, theme, onToggleTheme, email, onO
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={mobileOpen}
-              className="grid h-8 w-8 place-items-center rounded-full border border-[var(--border)] md:hidden"
+              className="grid h-8 w-8 place-items-center rounded-full border border-[var(--border)] lg:hidden"
             >
               <span className="flex flex-col gap-1">
                 <span
