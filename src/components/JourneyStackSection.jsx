@@ -99,7 +99,6 @@ export default function JourneyStackSection({ items }) {
             return (
               <motion.article
                 key={item.num}
-                layout
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{
                   opacity,

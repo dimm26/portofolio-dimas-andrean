@@ -16,6 +16,8 @@ function StarfieldCanvas() {
     let rafId = null;
     let lastScrollY = window.scrollY;
     let smoothVelocity = 0;
+    let isVisible = false;
+    let needsIdleDraw = true;
 
     function buildStars() {
       const count = Math.min(480, Math.max(280, Math.floor((width * height) / 2800)));
@@ -36,12 +38,16 @@ function StarfieldCanvas() {
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       buildStars();
+      needsIdleDraw = true;
     }
 
     const bucketAlphas = [0.35, 0.6, 0.9];
 
     function draw() {
-      rafId = requestAnimationFrame(draw);
+      if (!isVisible) {
+        rafId = null;
+        return;
+      }
 
       const currentY = window.scrollY;
       const deltaY = currentY - lastScrollY;
@@ -50,11 +56,17 @@ function StarfieldCanvas() {
       const targetVel = prefersReduced ? 0 : deltaY;
       smoothVelocity += (targetVel - smoothVelocity) * 0.12;
 
+      const absVel = Math.abs(smoothVelocity);
+      if (absVel < 0.02 && !needsIdleDraw) {
+        rafId = null;
+        return;
+      }
+      needsIdleDraw = false;
+      rafId = requestAnimationFrame(draw);
       // Solid black fill is faster than clearRect on alpha: false canvas
       ctx.fillStyle = '#050507';
       ctx.fillRect(0, 0, width, height);
 
-      const absVel = Math.abs(smoothVelocity);
       const trailLen = Math.min(460, absVel * 9.5);
       const dir = smoothVelocity >= 0 ? 1 : -1;
 
@@ -113,12 +125,33 @@ function StarfieldCanvas() {
       }
     }
 
+    const wakeLoop = () => {
+      if (isVisible && !rafId) {
+        needsIdleDraw = true;
+        rafId = requestAnimationFrame(draw);
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting;
+        if (isVisible) {
+          lastScrollY = window.scrollY;
+          wakeLoop();
+        }
+      },
+      { rootMargin: '200px 0px' }
+    );
+    observer.observe(canvas);
+
     window.addEventListener('resize', resize);
+    window.addEventListener('scroll', wakeLoop, { passive: true });
     resize();
-    rafId = requestAnimationFrame(draw);
 
     return () => {
+      observer.disconnect();
       window.removeEventListener('resize', resize);
+      window.removeEventListener('scroll', wakeLoop);
       if (rafId) cancelAnimationFrame(rafId);
     };
   }, []);

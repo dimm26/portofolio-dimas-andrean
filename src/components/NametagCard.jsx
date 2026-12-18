@@ -391,26 +391,26 @@ function Band({ profile, flipSignal, onFlipStateChange }) {
     type: 'dynamic',
     canSleep: true,
     colliders: false,
-    angularDamping: 5.0,
-    linearDamping: 4.5,
+    angularDamping: 6.0,
+    linearDamping: 5.5,
   };
 
   return (
     <>
       <group position={[0, 2.7, 0]}>
         <RigidBody ref={fixed} {...segmentProps} type="fixed" />
-        <RigidBody position={[0.15, 0.35, 0]} ref={j1} {...segmentProps}>
+        <RigidBody position={[0.04, -0.35, 0]} ref={j1} {...segmentProps}>
           <BallCollider args={[0.1]} />
         </RigidBody>
-        <RigidBody position={[0.3, 0.65, 0]} ref={j2} {...segmentProps}>
+        <RigidBody position={[0.08, -0.75, 0]} ref={j2} {...segmentProps}>
           <BallCollider args={[0.1]} />
         </RigidBody>
-        <RigidBody position={[0.45, 0.95, 0]} ref={j3} {...segmentProps}>
+        <RigidBody position={[0.12, -1.15, 0]} ref={j3} {...segmentProps}>
           <BallCollider args={[0.1]} />
         </RigidBody>
 
         <RigidBody
-          position={[0.55, 1.35, 0]}
+          position={[0.16, -2.15, 0]}
           ref={card}
           {...segmentProps}
           type={dragged ? 'kinematicPosition' : 'dynamic'}
@@ -505,6 +505,7 @@ function Band({ profile, flipSignal, onFlipStateChange }) {
 export default function NametagCard({ profile }) {
   const containerRef = useRef(null);
   const isInView = useInView(containerRef, { once: true, amount: 0.35 });
+  const isNearViewport = useInView(containerRef, { margin: '250px 0px' });
   const prefersReduced = useReducedMotion();
   const [flipSignal, setFlipSignal] = useState(0);
   const [flipped, setFlipped] = useState(false);
@@ -533,9 +534,18 @@ export default function NametagCard({ profile }) {
           }
         >
           <div className="absolute -inset-x-48 -inset-y-44">
-            <Canvas camera={{ position: [0, 0.3, 19.2], fov: 26 }} dpr={[1, 2]}>
+            <Canvas
+              frameloop={isNearViewport ? 'always' : 'never'}
+              camera={{ position: [0, 0.3, 19.2], fov: 26 }}
+              dpr={[1, 1.5]}
+            >
             <ambientLight intensity={Math.PI * 0.65} />
-            <Physics interpolate gravity={[0, -14, 0]} timeStep={1 / 60} paused={!isInView && !prefersReduced}>
+            <Physics
+              interpolate
+              gravity={[0, -10, 0]}
+              timeStep={1 / 60}
+              paused={(!isInView || !isNearViewport) && !prefersReduced}
+            >
               <Band
                 profile={profile}
                 flipSignal={flipSignal}

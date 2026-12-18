@@ -21,8 +21,8 @@ export default function MatrixCanvas({ theme, overdrive }) {
 
     const chars = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ$#@*+-/<>[]{}():;,.';
     const fontSize = 11;
-    const cellW = 16;
-    const cellH = 18;
+    const cellW = 20;
+    const cellH = 22;
 
     let cols = 0;
     let rows = 0;
@@ -31,6 +31,7 @@ export default function MatrixCanvas({ theme, overdrive }) {
     let height = 0;
     let rafId = null;
     let lastFrame = 0;
+    let isVisible = true;
     const pointer = { x: -9999, y: -9999, active: false };
 
     function buildGrid() {
@@ -40,13 +41,13 @@ export default function MatrixCanvas({ theme, overdrive }) {
         char: chars[Math.floor(Math.random() * chars.length)],
         phase: Math.random() * Math.PI * 2,
         speed: 0.018 + Math.random() * 0.032,
-        visible: Math.random() > 0.2,
+        visible: Math.random() > 0.28,
         bright: Math.random() > 0.88,
       }));
     }
 
     function resize() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       width = canvas.clientWidth;
       height = canvas.clientHeight;
       canvas.width = Math.floor(width * dpr);
@@ -76,9 +77,13 @@ export default function MatrixCanvas({ theme, overdrive }) {
     }
 
     function drawFrame(now) {
+      if (!isVisible) {
+        rafId = null;
+        return;
+      }
       rafId = requestAnimationFrame(drawFrame);
       const isOverdrive = overdriveRef.current;
-      const interval = isOverdrive ? 30 : 45;
+      const interval = isOverdrive ? 34 : 52;
       if (now - lastFrame < interval) return;
       lastFrame = now;
 
@@ -135,6 +140,17 @@ export default function MatrixCanvas({ theme, overdrive }) {
       pointer.active = pointer.y >= 0 && pointer.y <= rect.height;
     };
 
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting;
+        if (isVisible && !prefersReducedMotion && !rafId) {
+          rafId = requestAnimationFrame(drawFrame);
+        }
+      },
+      { threshold: 0.01 }
+    );
+    observer.observe(canvas);
+
     window.addEventListener('resize', onResize);
     window.addEventListener('pointermove', onMove, { passive: true });
     resize();
@@ -146,6 +162,7 @@ export default function MatrixCanvas({ theme, overdrive }) {
     }
 
     return () => {
+      observer.disconnect();
       window.removeEventListener('resize', onResize);
       window.removeEventListener('pointermove', onMove);
       if (rafId) cancelAnimationFrame(rafId);

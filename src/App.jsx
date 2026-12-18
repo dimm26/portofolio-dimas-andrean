@@ -86,20 +86,25 @@ export default function App() {
     [theme]
   );
 
-  // Scroll-spy for Navbar active indicator
+  // Zero-reflow Scroll-Spy for Navbar active indicator using IntersectionObserver
   useEffect(() => {
-    const onScroll = () => {
-      const pos = window.scrollY + 140;
-      let current = 'home';
-      for (const id of SECTION_IDS) {
-        const el = document.getElementById(id);
-        if (el && el.offsetTop <= pos) current = id;
-      }
-      setActiveSection(current);
-    };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        }
+      },
+      { rootMargin: '-30% 0px -60% 0px', threshold: 0 }
+    );
+
+    for (const id of SECTION_IDS) {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    }
+
+    return () => observer.disconnect();
   }, []);
 
   // Global keyboard shortcuts (Cmd/Ctrl+K, ?, "matrix" easter egg)
