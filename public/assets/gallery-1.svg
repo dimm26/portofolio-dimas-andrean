@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <rect width="800" height="600" fill="#18181b"/>
+  <circle cx="400" cy="300" r="160" fill="none" stroke="#3f3f46" stroke-width="1.5"/>
+  <circle cx="400" cy="300" r="100" fill="none" stroke="#10b981" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <text x="400" y="306" text-anchor="middle" fill="#e4e4e7" font-family="monospace" font-size="16" letter-spacing="4">SYSTEM ARCHITECTURE 01</text>
+</svg>

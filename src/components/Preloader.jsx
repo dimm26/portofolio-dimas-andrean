@@ -1,0 +1,110 @@
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+
+export default function Preloader({ ownerName, onDone }) {
+  const prefersReduced = useReducedMotion();
+  const words = ['Design', 'Create', ownerName];
+  const [wordIdx, setWordIdx] = useState(() => (prefersReduced ? 2 : 0));
+  const [progress, setProgress] = useState(() => (prefersReduced ? 100 : 0));
+  const [hidden, setHidden] = useState(false);
+
+  useEffect(() => {
+    if (prefersReduced) {
+      const t = setTimeout(() => {
+        setHidden(true);
+        onDone?.();
+      }, 300);
+      return () => clearTimeout(t);
+    }
+
+    const t1 = setTimeout(() => setWordIdx(1), 650);
+    const t2 = setTimeout(() => setWordIdx(2), 1350);
+    const tEnd = setTimeout(() => {
+      setHidden(true);
+      onDone?.();
+    }, 2200);
+
+    const start = performance.now();
+    let rafId;
+    const tick = (now) => {
+      const p = Math.min((now - start) / 2200, 1);
+      const eased = 1 - Math.pow(1 - p, 2);
+      setProgress(Math.round(eased * 100));
+      if (p < 1) rafId = requestAnimationFrame(tick);
+    };
+    rafId = requestAnimationFrame(tick);
+
+    return () => {
+      clearTimeout(t1);
+      clearTimeout(t2);
+      clearTimeout(tEnd);
+      cancelAnimationFrame(rafId);
+    };
+  }, [prefersReduced, onDone]);
+
+  const handleSkip = () => {
+    setProgress(100);
+    setHidden(true);
+    onDone?.();
+  };
+
+  return (
+    <AnimatePresence>
+      {!hidden && (
+        <motion.div
+          className="fixed inset-0 z-[9990] flex flex-col justify-between bg-[var(--bg)] px-[clamp(20px,5vw,48px)] py-[clamp(20px,4vw,36px)]"
+          initial={{ opacity: 1 }}
+          exit={{ opacity: 0, transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1] } }}
+          aria-hidden="true"
+        >
+          <div className="flex items-center justify-between gap-4">
+            <div className="flex items-center gap-4">
+              <span className="mono-label">PORTFOLIO</span>
+              <span className="font-mono text-[0.72rem] text-[var(--text-secondary)]">
+                {ownerName}
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={handleSkip}
+              aria-label="Skip intro"
+              className="font-mono text-[0.72rem] uppercase tracking-[0.14em] text-[var(--text-muted)] transition-colors hover:text-[var(--text)]"
+            >
+              SKIP ↗
+            </button>
+          </div>
+
+          <div className="flex flex-col items-center justify-center gap-4 text-center">
+            <div className="h-[1.2em] overflow-hidden font-serif text-[clamp(2.4rem,6vw,4.2rem)] italic leading-[1.1] tracking-[-0.02em]">
+              <AnimatePresence mode="wait">
+                <motion.span
+                  key={words[wordIdx]}
+                  className="inline-block"
+                  initial={{ opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -16 }}
+                  transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                >
+                  {words[wordIdx]}
+                </motion.span>
+              </AnimatePresence>
+            </div>
+            <div className="h-px w-40 overflow-hidden bg-[var(--border)]">
+              <div
+                className="h-full bg-[var(--text)] transition-[width] duration-75 ease-linear"
+                style={{ width: `${progress}%` }}
+              />
+            </div>
+          </div>
+
+          <div className="flex items-end justify-between gap-4">
+            <span className="mono-label">LOADING INTERACTIVE EXPERIENCE</span>
+            <span className="font-serif text-[clamp(2.2rem,5vw,3.6rem)] leading-[0.9] tracking-[-0.03em] text-[var(--text)] tabular-nums">
+              {String(progress).padStart(3, '0')}
+            </span>
+          </div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}

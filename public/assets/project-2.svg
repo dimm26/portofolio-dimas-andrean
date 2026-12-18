@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <rect width="800" height="500" fill="#0d0d10"/>
+  <rect x="90" y="65" width="620" height="370" rx="16" fill="#16161a" stroke="#2e2e36"/>
+  <text x="130" y="125" fill="#10b981" font-family="monospace" font-size="16">$ sysctl --status --cluster=prod</text>
+  <rect x="130" y="155" width="540" height="2" fill="#27272a"/>
+  <text x="130" y="195" fill="#e4e4e7" font-family="monospace" font-size="14">UPTIME: 99.98%  |  LATENCY: 14ms  |  NODES: 12/12</text>
+  <polyline points="130,330 210,295 290,315 370,250 450,265 530,210 610,225 660,185" fill="none" stroke="#10b981" stroke-width="3"/>
+  <circle cx="660" cy="185" r="5" fill="#10b981"/>
+  <text x="400" y="465" text-anchor="middle" fill="#71717a" font-family="monospace" font-size="13" letter-spacing="2">PROJECT PREVIEW 02</text>
+</svg>

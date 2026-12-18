@@ -1,0 +1,310 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-accent: #10b981;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+}
+
+:root {
+  --accent: #10b981;
+  --accent-muted: rgba(16, 185, 129, 0.14);
+  --accent-border: rgba(16, 185, 129, 0.35);
+
+  /* Light Theme (Default) */
+  --bg: #f6f6f4;
+  --bg-elevated: #ffffff;
+  --bg-subtle: #ecece8;
+  --bg-glass: rgba(255, 255, 255, 0.72);
+  --bg-glass-strong: rgba(255, 255, 255, 0.9);
+
+  --text: #111113;
+  --text-secondary: #52525b;
+  --text-muted: #71717a;
+  --text-faint: #a1a1aa;
+
+  --border: rgba(17, 17, 19, 0.1);
+  --border-strong: rgba(17, 17, 19, 0.2);
+  --border-subtle: rgba(17, 17, 19, 0.06);
+
+  --btn-primary-bg: #111113;
+  --btn-primary-text: #f6f6f4;
+  --btn-hover-bg: #27272a;
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.12);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+[data-theme="dark"] {
+  --bg: #16161a;
+  --bg-elevated: #1f1f25;
+  --bg-subtle: #27272e;
+  --bg-glass: rgba(31, 31, 37, 0.76);
+  --bg-glass-strong: rgba(31, 31, 37, 0.92);
+
+  --text: #f4f4f5;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+  --text-faint: #52525b;
+
+  --border: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --border-subtle: rgba(255, 255, 255, 0.05);
+
+  --btn-primary-bg: #f4f4f5;
+  --btn-primary-text: #08080a;
+  --btn-hover-bg: #e4e4e7;
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.7);
+}
+
+@layer base {
+  html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+    transition: background-color 0.6s var(--ease-in-out), color 0.6s var(--ease-in-out);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+/* Editorial Typography & Layout Helpers */
+.container-editorial {
+  width: 100%;
+  max-width: 1180px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(20px, 4vw, 40px);
+  padding-right: clamp(20px, 4vw, 40px);
+}
+
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.serif-italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* Hero Matrix Vignette */
+.hero-canvas-mask {
+  mask-image: radial-gradient(ellipse 92% 86% at 50% 50%, #000 55%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 92% 86% at 50% 50%, #000 55%, transparent 100%);
+}
+
+/* Portrait Card Grid & Spotlight Sketch Reveal */
+@property --sketch-radius {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 110px;
+}
+
+.portrait-grid-bg {
+  background-color: var(--bg-subtle);
+  background-image:
+    radial-gradient(circle at 50% 42%, rgba(16, 185, 129, 0.2) 0%, transparent 62%),
+    linear-gradient(to right, var(--border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border) 1px, transparent 1px),
+    radial-gradient(var(--border-strong) 1px, transparent 1px);
+  background-size: 100% 100%, 28px 28px, 28px 28px, 14px 14px;
+  background-position: center, -1px -1px, -1px -1px, 0 0;
+}
+
+.portrait-sketch-mask {
+  --sketch-radius: 110px;
+  filter: grayscale(100%) contrast(1.28) brightness(1.05);
+  mask-image: radial-gradient(
+    circle var(--sketch-radius) at var(--glare-x, 50%) var(--glare-y, 50%),
+    #000 0%,
+    #000 58%,
+    transparent 100%
+  );
+  -webkit-mask-image: radial-gradient(
+    circle var(--sketch-radius) at var(--glare-x, 50%) var(--glare-y, 50%),
+    #000 0%,
+    #000 58%,
+    transparent 100%
+  );
+  transition: --sketch-radius 0.7s var(--ease-out), opacity 0.28s var(--ease-out);
+}
+
+.portrait-sketch-mask.is-locked {
+  --sketch-radius: 180%;
+}
+
+/* Infinite Marquee */
+.marquee-mask {
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+@keyframes marquee-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-right {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-marquee-left {
+  animation: marquee-left 32s linear infinite;
+}
+
+.animate-marquee-right {
+  animation: marquee-right 36s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee-left,
+.marquee-wrapper:hover .animate-marquee-right {
+  animation-play-state: paused;
+}
+
+[data-theme="dark"] .invert-in-dark {
+  filter: invert(1);
+}
+
+/* Capabilities Hover Curtain Marquee */
+.cap-marquee {
+  clip-path: inset(50% 0 50% 0 round 14px);
+  transition:
+    clip-path 0.52s var(--ease-out) 0.06s,
+    opacity 0.42s var(--ease-out) 0.06s,
+    transform 0.52s var(--ease-out) 0.06s;
+}
+
+.cap-header:hover .cap-marquee,
+.cap-header:focus-visible .cap-marquee {
+  opacity: 1;
+  clip-path: inset(0% 0 0% 0 round 14px);
+  transform: translateY(0);
+  transition-delay: 0.04s;
+}
+
+.cap-item.is-open .cap-header:hover .cap-marquee {
+  opacity: 0;
+  clip-path: inset(50% 0 50% 0 round 14px);
+}
+
+@keyframes cap-marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-cap-marquee {
+  animation: cap-marquee-scroll 16s linear infinite;
+}
+
+/* Hidden Scrollbar for Modals */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* View Transitions API Circular Theme Reveal */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  animation: theme-circle-reveal 0.8s var(--ease-in-out) forwards;
+}
+
+@keyframes theme-circle-reveal {
+  from {
+    clip-path: circle(0px at var(--theme-x, 50%) var(--theme-y, 0%));
+  }
+  to {
+    clip-path: circle(150vmax at var(--theme-x, 50%) var(--theme-y, 0%));
+  }
+}
+
+/* Section Divider Glow */
+.section-divider-glow::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(460px, 60%);
+  height: 12px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(16, 185, 129, 0.28) 0%,
+    rgba(255, 255, 255, 0.14) 45%,
+    transparent 75%
+  );
+  filter: blur(5px);
+}
+
+[data-theme="light"] .section-divider-glow::after {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(16, 185, 129, 0.22) 0%,
+    rgba(17, 17, 19, 0.12) 45%,
+    transparent 75%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee-left,
+  .animate-marquee-right,
+  .animate-cap-marquee {
+    animation: none !important;
+  }
+}

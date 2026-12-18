@@ -1,0 +1,4 @@
+PORTFOLIO CV PLACEHOLDER
+========================
+Replace assets/resume-sample.txt with your actual PDF resume (e.g. assets/CV-YourName.pdf)
+and update PROFILE.resumeUrl in js/data.js.

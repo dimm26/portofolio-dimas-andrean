@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 700" width="800" height="700">
+  <rect width="800" height="700" fill="#111113"/>
+  <rect x="100" y="100" width="600" height="500" rx="20" fill="#18181b" stroke="#3f3f46"/>
+  <path d="M160 450 L280 310 L390 380 L520 210 L640 280" fill="none" stroke="#f4f4f5" stroke-width="3"/>
+  <circle cx="520" cy="210" r="7" fill="#10b981"/>
+  <text x="400" y="545" text-anchor="middle" fill="#71717a" font-family="monospace" font-size="14" letter-spacing="3">TELEMETRY &amp; DESIGN 04</text>
+</svg>

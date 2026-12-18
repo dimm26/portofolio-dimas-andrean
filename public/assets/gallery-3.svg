@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 550" width="800" height="550">
+  <rect width="800" height="550" fill="#141417"/>
+  <g fill="#27272a" font-family="monospace" font-size="18">
+    <text x="70" y="110">01 // INIT KERNEL</text>
+    <text x="70" y="160">02 // MOUNT VFS</text>
+    <text x="70" y="210" fill="#10b981">03 // STREAM READY (12ms)</text>
+    <text x="70" y="260">04 // RENDER GRAPHITE</text>
+  </g>
+  <rect x="70" y="320" width="660" height="140" rx="12" fill="#1c1c21" stroke="#27272a"/>
+  <text x="400" y="395" text-anchor="middle" fill="#a1a1aa" font-family="monospace" font-size="14" letter-spacing="3">TERMINAL WORKSPACE 03</text>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 760" width="600" height="760" role="img" aria-label="Portrait placeholder">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#27272a"/>
+      <stop offset="100%" stop-color="#09090b"/>
+    </linearGradient>
+    <linearGradient id="shirtGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a1a1aa"/>
+      <stop offset="100%" stop-color="#52525b"/>
+    </linearGradient>
+    <radialGradient id="skinGlow" cx="50%" cy="40%" r="50%">
+      <stop offset="0%" stop-color="#f5d0b5"/>
+      <stop offset="100%" stop-color="#d4a383"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="760" fill="url(#bgGrad)"/>
+  <g opacity="0.14" stroke="#ffffff" stroke-width="1">
+    <path d="M0 120 H600 M0 240 H600 M0 360 H600 M0 480 H600 M0 600 H600"/>
+    <path d="M120 0 V760 M240 0 V760 M360 0 V760 M480 0 V760"/>
+  </g>
+  <!-- Shoulders / Collar -->
+  <path d="M110 760 C125 600 205 545 300 545 C395 545 475 600 490 760 Z" fill="url(#shirtGrad)"/>
+  <path d="M245 545 L300 610 L355 545" fill="none" stroke="#27272a" stroke-width="4" opacity="0.45"/>
+  <!-- Neck -->
+  <rect x="262" y="450" width="76" height="110" rx="28" fill="#cfa082"/>
+  <!-- Head -->
+  <ellipse cx="300" cy="340" rx="108" ry="132" fill="url(#skinGlow)"/>
+  <!-- Hair -->
+  <path d="M188 315 C185 205 245 155 310 160 C385 165 422 215 414 315 C395 255 350 235 300 240 C248 245 212 268 188 315 Z" fill="#18181b"/>
+  <!-- Glasses -->
+  <g stroke="#18181b" stroke-width="7" fill="rgba(255,255,255,0.08)">
+    <rect x="208" y="305" width="78" height="52" rx="14"/>
+    <rect x="314" y="305" width="78" height="52" rx="14"/>
+    <line x1="286" y1="326" x2="314" y2="326"/>
+  </g>
+  <!-- Eyes -->
+  <circle cx="247" cy="331" r="6" fill="#18181b"/>
+  <circle cx="353" cy="331" r="6" fill="#18181b"/>
+  <!-- Subtle Nose & Mouth -->
+  <path d="M300 340 L294 378 L308 382" fill="none" stroke="#9f6d52" stroke-width="3" stroke-linecap="round"/>
+  <path d="M276 414 Q300 426 324 414" fill="none" stroke="#8c5840" stroke-width="3.5" stroke-linecap="round"/>
+  <text x="300" y="720" text-anchor="middle" fill="#a1a1aa" font-family="monospace" font-size="14" letter-spacing="3">REPLACE WITH YOUR PHOTO</text>
+</svg>

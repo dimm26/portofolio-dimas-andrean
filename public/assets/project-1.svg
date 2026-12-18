@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <rect width="800" height="500" fill="#141417"/>
+  <g stroke="#27272a" stroke-width="1">
+    <path d="M0 100 H800 M0 200 H800 M0 300 H800 M0 400 H800"/>
+    <path d="M160 0 V500 M320 0 V500 M480 0 V500 M640 0 V500"/>
+  </g>
+  <rect x="80" y="70" width="640" height="360" rx="16" fill="#1c1c21" stroke="#3f3f46"/>
+  <circle cx="115" cy="100" r="6" fill="#ef4444"/>
+  <circle cx="137" cy="100" r="6" fill="#eab308"/>
+  <circle cx="159" cy="100" r="6" fill="#10b981"/>
+  <rect x="115" y="140" width="240" height="22" rx="6" fill="#27272a"/>
+  <rect x="115" y="182" width="570" height="12" rx="4" fill="#27272a"/>
+  <rect x="115" y="206" width="460" height="12" rx="4" fill="#27272a"/>
+  <rect x="115" y="255" width="180" height="130" rx="10" fill="#10b981" opacity="0.16" stroke="#10b981" stroke-opacity="0.4"/>
+  <rect x="315" y="255" width="180" height="130" rx="10" fill="#27272a"/>
+  <rect x="515" y="255" width="170" height="130" rx="10" fill="#27272a"/>
+  <text x="400" y="465" text-anchor="middle" fill="#71717a" font-family="monospace" font-size="13" letter-spacing="2">PROJECT PREVIEW 01</text>
+</svg>
