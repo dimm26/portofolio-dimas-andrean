@@ -79,12 +79,16 @@ export default function JourneyStackSection({ items }) {
           </div>
         </motion.div>
 
-        {/* Cards Container: Starts as vertical list, collapses into stacked deck on click */}
-        <div
+        {/* Cards Container: Starts as vertical list, smoothly glides into stacked deck on click */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
           className={`relative mx-auto w-full max-w-[920px] ${
             isStacked ? 'pt-10' : 'flex flex-col gap-5'
           }`}
-          style={{ minHeight: isStacked ? '340px' : undefined }}
+          style={{ minHeight: isStacked ? '360px' : undefined }}
         >
           {items.map((item, idx) => {
             const offset = (idx - activeIdx + total) % total;
@@ -99,13 +103,7 @@ export default function JourneyStackSection({ items }) {
             return (
               <motion.article
                 key={item.num}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{
-                  opacity,
-                  y: yOffset,
-                  scale,
-                }}
-                viewport={{ once: true, amount: 0.15 }}
+                layout
                 animate={{
                   y: yOffset,
                   scale,
@@ -113,10 +111,10 @@ export default function JourneyStackSection({ items }) {
                   zIndex,
                 }}
                 transition={{
-                  layout: { type: 'spring', stiffness: 240, damping: 26 },
+                  layout: { type: 'spring', stiffness: 210, damping: 24, mass: 0.9 },
                   type: 'spring',
-                  stiffness: 240,
-                  damping: 26,
+                  stiffness: 210,
+                  damping: 24,
                   mass: 0.9,
                 }}
                 onClick={() => handleCardClick(idx)}
@@ -211,7 +209,7 @@ export default function JourneyStackSection({ items }) {
               </motion.article>
             );
           })}
-        </div>
+        </motion.div>
       </div>
     </section>
   );
