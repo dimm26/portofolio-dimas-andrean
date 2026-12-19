@@ -8,7 +8,7 @@ export const PROFILE = {
   description:
     'Informatics student building full-stack web apps, thoughtful UI/UX, and the data pipelines that power them',
   portraitPath: 'assets/portrait.png',
-  email: 'hello@example.com',
+  email: 'dimaszakayev@gmail.com',
   formEndpoint: '',
   resumeUrl: 'assets/resume-sample.txt',
   socials: [
