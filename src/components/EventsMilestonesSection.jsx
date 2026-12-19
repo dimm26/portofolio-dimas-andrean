@@ -275,7 +275,7 @@ export default function EventsMilestonesSection({ items, profile }) {
             </p>
 
             <div className="mb-5 border-b border-white/10 pb-5 font-mono text-[0.65rem] uppercase tracking-[0.16em] text-zinc-400">
-              {String(items.length).padStart(2, '0')} FEATURED FRAMES · 2024 – 2026
+              {String(items.length).padStart(2, '0')} FEATURED FRAMES · 2025 – 2026
             </div>
 
             <div className="flex flex-wrap items-center justify-center gap-3">
