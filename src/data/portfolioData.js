@@ -37,7 +37,7 @@ export const PROJECTS = [
   },
   {
     id: 'Raid-Shield-Simulator',
-    title: 'Raid Shield Simulator',
+    title: 'Prototype Raid Shield Simulator',
     year: '2026',
     image: 'assets/Raid Shield Simualtor.png',
     gallery: [
@@ -290,7 +290,7 @@ export const JOURNEY_STACK = [
   {
     num: '02',
     category: 'Web & Simulation Engineering',
-    org: 'Raid Shield Simulator & Robot Warehouse',
+    org: 'Prototype Raid Shield Simulator & Robot Warehouse',
     year: '2026',
     title: 'IT Junior & Interactive Systems Builder',
     bullets: [
@@ -467,21 +467,75 @@ export const EVENTS_MILESTONES = [
 
 export const CREDENTIALS = [
   {
-    date: '2025 — PRESENT',
-    title: 'Full-Stack Software Engineer',
-    org: 'Independent Studio · Remote',
-    desc: 'Designing and shipping custom web platforms, design systems, and cloud-backed SaaS products.',
+    id: 'cred-01',
+    num: '01',
+    roleType: 'Teammate',
+    tag: 'Clean & intuitive UI/UX',
+    quote:
+      'Working with Dimas was a smooth and collaborative experience. He quickly understood our game mechanics and translated RAID concepts into a clean, intuitive interface.',
+    author: 'Raka Pratama',
+    initials: 'RP',
+    context: 'Informatics Student · Raid Shield Co-Creator',
+    pos: { x: -42, y: -96, rotate: -11 },
   },
   {
-    date: '2024',
-    title: 'Cloud & Distributed Systems Certification',
-    org: 'Google Cloud / Linux Foundation',
-    desc: 'Focused on container orchestration, observability, and zero-downtime deployment pipelines.',
+    id: 'cred-02',
+    num: '02',
+    roleType: 'Client',
+    tag: 'Detail-oriented delivery',
+    quote:
+      'Dimas designed our POS and inventory dashboard with real attention to daily store workflows. Every screen felt practical, clear, and easy for our staff to follow.',
+    author: 'Hendra Wijaya',
+    initials: 'HW',
+    context: 'Owner · Rizqi Batik Tasikmalaya',
+    pos: { x: 64, y: -112, rotate: 9 },
   },
   {
-    date: '2022 — 2026',
-    title: 'B.S. in Information Technology',
-    org: 'University of Technology',
-    desc: 'Specialization in Software Engineering, Human-Computer Interaction, and Distributed Systems.',
+    id: 'cred-03',
+    num: '03',
+    roleType: 'Project Lead',
+    tag: 'Structured systems thinking',
+    quote:
+      'From priority-queue logic to the 2D grid visualization in Java Swing, Dimas approaches engineering problems methodically and keeps the architecture clean.',
+    author: 'Nadia Kusuma',
+    initials: 'NK',
+    context: 'Lab Assistant · Informatics Engineering',
+    pos: { x: -64, y: -148, rotate: -6 },
+  },
+  {
+    id: 'cred-04',
+    num: '04',
+    roleType: 'Teammate',
+    tag: 'Smooth motion & craft',
+    quote:
+      'He has a sharp eye for layout rhythm and micro-interactions. Even without heavy frameworks, his interfaces feel responsive, deliberate, and polished.',
+    author: 'Fajar Ramadhan',
+    initials: 'FR',
+    context: 'Frontend Collaborator · Campus Projects',
+    pos: { x: 52, y: -162, rotate: 10 },
+  },
+  {
+    id: 'cred-05',
+    num: '05',
+    roleType: 'Committee Lead',
+    tag: 'Reliable execution',
+    quote:
+      'During two months of ICONFEST and OMBUS preparation, Dimas was always dependable—coordinating technical needs calmly and solving last-minute issues fast.',
+    author: 'Siti Aulia',
+    initials: 'SA',
+    context: 'Event Coordinator · Himpunan Informatika',
+    pos: { x: -24, y: -194, rotate: 5 },
+  },
+  {
+    id: 'cred-06',
+    num: '06',
+    roleType: 'Collaborator',
+    tag: 'Clean data pipelines',
+    quote:
+      'Whether modeling PostgreSQL schemas or writing Python & Pandas scripts, Dimas cares deeply about data accuracy and reproducible workflows.',
+    author: 'Bagas Mahendra',
+    initials: 'BM',
+    context: 'Data Engineering Study Group',
+    pos: { x: 20, y: -206, rotate: -7 },
   },
 ];

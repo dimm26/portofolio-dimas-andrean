@@ -3,7 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 
 export default function Preloader({ ownerName, onDone }) {
   const prefersReduced = useReducedMotion();
-  const words = ['Design', 'Create', ownerName];
+  const words = ['Design', 'Create', 'Dimm'];
   const [wordIdx, setWordIdx] = useState(() => (prefersReduced ? 2 : 0));
   const [progress, setProgress] = useState(() => (prefersReduced ? 100 : 0));
   const [hidden, setHidden] = useState(false);

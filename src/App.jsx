@@ -228,7 +228,11 @@ export default function App() {
         <CredentialsSection items={CREDENTIALS} />
 
         <SectionDivider label="07 · RESUME" />
-        <ResumeSection resumeUrl={PROFILE.resumeUrl} />
+        <ResumeSection
+          profile={PROFILE}
+          resumeUrl={PROFILE.resumeUrl}
+          onToast={showToast}
+        />
 
         <SectionDivider label="08 · CONTACT" />
         <ContactSection profile={PROFILE} onToast={showToast} />
