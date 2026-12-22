@@ -53,15 +53,15 @@ export default function Preloader({ ownerName, onDone }) {
     <AnimatePresence>
       {!hidden && (
         <motion.div
-          className="fixed inset-0 z-[9990] flex flex-col justify-between bg-[var(--bg)] px-[clamp(20px,5vw,48px)] py-[clamp(20px,4vw,36px)]"
+          className="fixed inset-0 z-[9990] flex flex-col justify-between bg-[var(--bg)] px-[clamp(16px,5vw,48px)] py-[max(20px,env(safe-area-inset-top))] pb-[max(20px,env(safe-area-inset-bottom))]"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1] } }}
           aria-hidden="true"
         >
-          <div className="flex items-center justify-between gap-4">
-            <div className="flex items-center gap-4">
-              <span className="mono-label">PORTFOLIO</span>
-              <span className="font-mono text-[0.72rem] text-[var(--text-secondary)]">
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex min-w-0 items-center gap-2.5 sm:gap-4">
+              <span className="mono-label shrink-0">PORTFOLIO</span>
+              <span className="truncate font-mono text-[0.7rem] text-[var(--text-secondary)] sm:text-[0.72rem]">
                 {ownerName}
               </span>
             </div>
@@ -69,7 +69,7 @@ export default function Preloader({ ownerName, onDone }) {
               type="button"
               onClick={handleSkip}
               aria-label="Skip intro"
-              className="font-mono text-[0.72rem] uppercase tracking-[0.14em] text-[var(--text-muted)] transition-colors hover:text-[var(--text)]"
+              className="inline-flex min-h-[40px] shrink-0 items-center px-2 font-mono text-[0.72rem] uppercase tracking-[0.14em] text-[var(--text-muted)] transition-colors hover:text-[var(--text)]"
             >
               SKIP ↗
             </button>
@@ -93,9 +93,9 @@ export default function Preloader({ ownerName, onDone }) {
           </div>
 
           <div className="flex flex-col gap-3">
-            <div className="flex items-end justify-between gap-4">
-              <span className="mono-label">LOADING INTERACTIVE EXPERIENCE</span>
-              <span className="font-serif text-[clamp(2.2rem,5vw,3.6rem)] leading-[0.9] tracking-[-0.03em] text-[var(--text)] tabular-nums">
+            <div className="flex items-end justify-between gap-3">
+              <span className="mono-label text-[0.62rem] sm:text-[0.72rem]">LOADING EXPERIENCE</span>
+              <span className="font-serif text-[clamp(2rem,5vw,3.6rem)] leading-[0.9] tracking-[-0.03em] text-[var(--text)] tabular-nums">
                 {String(progress).padStart(3, '0')}
               </span>
             </div>

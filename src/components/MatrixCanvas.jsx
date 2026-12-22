@@ -21,8 +21,8 @@ export default function MatrixCanvas({ theme, overdrive }) {
 
     const chars = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ$#@*+-/<>[]{}():;,.';
     const fontSize = 11;
-    const cellW = 18;
-    const cellH = 20;
+    let cellW = 18;
+    let cellH = 20;
 
     let cols = 0;
     let rows = 0;
@@ -35,6 +35,8 @@ export default function MatrixCanvas({ theme, overdrive }) {
     const pointer = { x: -9999, y: -9999, active: false };
 
     function buildGrid() {
+      cellW = width < 640 ? 22 : 18;
+      cellH = width < 640 ? 24 : 20;
       cols = Math.max(1, Math.ceil(width / cellW));
       rows = Math.max(1, Math.ceil(height / cellH));
       cells = Array.from({ length: cols * rows }, () => ({
@@ -135,6 +137,7 @@ export default function MatrixCanvas({ theme, overdrive }) {
     };
 
     const onMove = (e) => {
+      if (e.pointerType === 'touch') return;
       const rect = canvas.getBoundingClientRect();
       pointer.x = e.clientX - rect.left;
       pointer.y = e.clientY - rect.top;

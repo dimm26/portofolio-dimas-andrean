@@ -23,6 +23,7 @@ function ToolCard({ item, index, projects, onInspect }) {
       transition={{ duration: 0.65, delay: index * 0.05, ease: [0.16, 1, 0.3, 1] }}
       whileHover={{ y: -3 }}
       onPointerMove={(e) => {
+        if (e.pointerType === 'touch') return;
         const rect = e.currentTarget.getBoundingClientRect();
         setSpot({
           x: `${e.clientX - rect.left}px`,
@@ -41,7 +42,7 @@ function ToolCard({ item, index, projects, onInspect }) {
       role="button"
       tabIndex={0}
       aria-label={`Inspect ${item.name}`}
-      className="group relative flex min-h-[225px] cursor-pointer flex-col justify-between gap-4 overflow-hidden rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--bg-elevated)] p-[22px] transition-colors duration-300 hover:border-[var(--border-strong)]"
+      className="group relative flex min-h-[195px] cursor-pointer flex-col justify-between gap-4 overflow-hidden rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--bg-elevated)] p-5 transition-colors duration-300 hover:border-[var(--border-strong)] sm:min-h-[225px] sm:p-[22px]"
     >
       <div
         aria-hidden="true"
@@ -104,11 +105,16 @@ export default function ToolsSection({ tools, projects, onOpenProject }) {
 
   useEffect(() => {
     if (activeToolIdx === null) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const onKey = (e) => {
       if (e.key === 'Escape') setActiveToolIdx(null);
     };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKey);
+    };
   }, [activeToolIdx]);
 
   const linkedProjects = activeTool
@@ -142,7 +148,7 @@ export default function ToolsSection({ tools, projects, onOpenProject }) {
           </p>
         </motion.div>
 
-        <div className="mb-6 flex flex-wrap gap-2">
+        <div className="no-scrollbar mb-6 flex flex-nowrap gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
           {categories.map((cat) => {
             const active = cat.key === activeFilter;
             return (
@@ -153,7 +159,7 @@ export default function ToolsSection({ tools, projects, onOpenProject }) {
                   setActiveFilter(cat.key);
                   setActiveToolIdx(null);
                 }}
-                className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-[0.78rem] font-medium transition-colors ${
+                className={`inline-flex min-h-[40px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 py-2 text-[0.78rem] font-medium transition-colors ${
                   active
                     ? 'border-[var(--btn-primary-bg)] bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)]'
                     : 'border-[var(--border)] text-[var(--text-secondary)] hover:border-[var(--btn-primary-bg)] hover:bg-[var(--btn-primary-bg)] hover:text-[var(--btn-primary-text)]'
@@ -191,38 +197,38 @@ export default function ToolsSection({ tools, projects, onOpenProject }) {
             onClick={(e) => {
               if (e.target === e.currentTarget) setActiveToolIdx(null);
             }}
-            className="fixed inset-0 z-[900] grid place-items-center bg-black/55 p-5 backdrop-blur-md"
+            className="fixed inset-0 z-[900] grid place-items-center bg-black/55 p-2.5 backdrop-blur-md sm:p-5"
           >
             <motion.div
               initial={{ opacity: 0, y: 18, scale: 0.97 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 12, scale: 0.98 }}
               transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-              className="no-scrollbar grid max-h-[88vh] w-full max-w-[640px] gap-4 overflow-y-auto overscroll-contain rounded-[var(--radius-lg)] border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-7 shadow-[var(--shadow-lg)]"
+              className="no-scrollbar grid max-h-[92dvh] w-full max-w-[640px] gap-4 overflow-y-auto overscroll-contain rounded-[var(--radius-lg)] border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-5 shadow-[var(--shadow-lg)] sm:max-h-[88vh] sm:p-7"
             >
-              <div className="flex items-center justify-between gap-3">
-                <div className="flex items-center gap-3">
-                  <div className="grid h-11 w-11 place-items-center rounded-[10px] border border-[var(--border)] bg-[var(--bg-subtle)]">
-                    <img src={activeTool.icon} alt="" width="24" height="24" className="h-6 w-6 object-contain" />
+              <div className="flex items-center justify-between gap-2.5">
+                <div className="flex min-w-0 items-center gap-3">
+                  <div className="grid h-10 w-10 shrink-0 place-items-center rounded-[10px] border border-[var(--border)] bg-[var(--bg-subtle)] sm:h-11 sm:w-11">
+                    <img src={activeTool.icon} alt="" width="24" height="24" className="h-5 w-5 object-contain sm:h-6 sm:w-6" />
                   </div>
-                  <div>
-                    <div className="text-[0.85rem] font-medium text-[var(--text)]">
+                  <div className="min-w-0">
+                    <div className="truncate text-[0.84rem] font-medium text-[var(--text)] sm:text-[0.85rem]">
                       {activeTool.discipline}
                     </div>
-                    <div className="font-mono text-[0.72rem] text-[var(--text-muted)]">
+                    <div className="truncate font-mono text-[0.7rem] text-[var(--text-muted)] sm:text-[0.72rem]">
                       {activeTool.context}
                     </div>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-1.5">
+                <div className="flex shrink-0 items-center gap-1.5">
                   <button
                     type="button"
                     aria-label="Previous tool"
                     onClick={() =>
                       setActiveToolIdx((activeToolIdx - 1 + currentList.length) % currentList.length)
                     }
-                    className="grid h-8 w-8 place-items-center rounded-full border border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text)]"
+                    className="grid h-10 w-10 place-items-center rounded-full border border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text)] sm:h-8 sm:w-8"
                   >
                     ‹
                   </button>
@@ -230,7 +236,7 @@ export default function ToolsSection({ tools, projects, onOpenProject }) {
                     type="button"
                     aria-label="Next tool"
                     onClick={() => setActiveToolIdx((activeToolIdx + 1) % currentList.length)}
-                    className="grid h-8 w-8 place-items-center rounded-full border border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text)]"
+                    className="grid h-10 w-10 place-items-center rounded-full border border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text)] sm:h-8 sm:w-8"
                   >
                     ›
                   </button>
@@ -238,7 +244,7 @@ export default function ToolsSection({ tools, projects, onOpenProject }) {
                     type="button"
                     aria-label="Close modal"
                     onClick={() => setActiveToolIdx(null)}
-                    className="grid h-8 w-8 place-items-center rounded-full border border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text)]"
+                    className="grid h-10 w-10 place-items-center rounded-full border border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text)] sm:h-8 sm:w-8"
                   >
                     ✕
                   </button>
@@ -279,16 +285,16 @@ export default function ToolsSection({ tools, projects, onOpenProject }) {
                             alt=""
                             className="h-9 w-[52px] shrink-0 rounded-[6px] border border-[var(--border)] object-cover"
                           />
-                          <div>
-                            <div className="font-mono text-[0.68rem] text-[var(--text-muted)]">
+                          <div className="min-w-0">
+                            <div className="truncate font-mono text-[0.66rem] text-[var(--text-muted)] sm:text-[0.68rem]">
                               {num} · {proj.year} · {proj.tags[0] || activeTool.discipline}
                             </div>
-                            <div className="font-serif text-[1.08rem] italic text-[var(--text)]">
+                            <div className="truncate font-serif text-[1.04rem] italic text-[var(--text)] sm:text-[1.08rem]">
                               {proj.title}
                             </div>
                           </div>
                         </div>
-                        <span className="text-[0.9rem] text-[var(--text-muted)]">↗</span>
+                        <span className="shrink-0 text-[0.9rem] text-[var(--text-muted)]">↗</span>
                       </button>
                     ))}
                   </div>

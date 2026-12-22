@@ -72,13 +72,13 @@ export default function CapabilitiesSection({ items, projects, onOpenProject }) 
                   type="button"
                   aria-expanded={isOpen}
                   onClick={() => setOpenIdx(isOpen ? -1 : idx)}
-                  className="cap-header relative flex w-full cursor-pointer items-center justify-between gap-5 overflow-hidden rounded-[var(--radius-md)] px-2 py-[26px] text-left"
+                  className="cap-header relative flex w-full cursor-pointer items-center justify-between gap-3 overflow-hidden rounded-[var(--radius-md)] px-1 py-5 text-left sm:gap-5 sm:px-2 sm:py-[26px]"
                 >
-                  <div className="flex min-w-0 items-baseline gap-[clamp(16px,3vw,34px)]">
-                    <span className="shrink-0 font-mono text-[0.72rem] text-[var(--text-muted)]">
+                  <div className="flex min-w-0 items-baseline gap-3 sm:gap-[clamp(16px,3vw,34px)]">
+                    <span className="shrink-0 font-mono text-[0.7rem] text-[var(--text-muted)] sm:text-[0.72rem]">
                       {item.num}
                     </span>
-                    <h3 className="text-[clamp(1.35rem,2.8vw,2.05rem)] font-normal leading-[1.15] tracking-[-0.02em] text-[var(--text)]">
+                    <h3 className="text-[clamp(1.25rem,4.5vw,2.05rem)] font-normal leading-[1.18] tracking-[-0.02em] text-[var(--text)]">
                       {item.title}
                       <span className="serif-italic text-[1.08em]">{item.titleAccent}</span>
                     </h3>
@@ -90,7 +90,7 @@ export default function CapabilitiesSection({ items, projects, onOpenProject }) 
                     </span>
                     <span
                       aria-hidden="true"
-                      className={`grid h-7 w-7 place-items-center rounded-full border font-mono text-[0.9rem] transition-colors ${
+                      className={`grid h-8 w-8 place-items-center rounded-full border font-mono text-[0.9rem] transition-colors sm:h-7 sm:w-7 ${
                         isOpen
                           ? 'border-[var(--btn-primary-bg)] bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)]'
                           : 'border-[var(--border)] text-[var(--text-secondary)]'
@@ -145,16 +145,16 @@ export default function CapabilitiesSection({ items, projects, onOpenProject }) 
                             <img
                               src={proof.image}
                               alt={proof.title}
-                              className="h-[54px] w-[78px] shrink-0 rounded-[var(--radius-sm)] border border-[var(--border)] object-cover"
+                              className="h-[54px] w-[72px] shrink-0 rounded-[var(--radius-sm)] border border-[var(--border)] object-cover sm:w-[78px]"
                             />
-                            <div>
-                              <div className="mb-1 font-mono text-[0.66rem] text-[var(--text-muted)]">
+                            <div className="min-w-0">
+                              <div className="mb-1 truncate font-mono text-[0.65rem] text-[var(--text-muted)] sm:text-[0.66rem]">
                                 Featured Proof · {proof.year}
                               </div>
-                              <div className="mb-1 font-serif text-[1.15rem] italic text-[var(--text)]">
+                              <div className="mb-1 truncate font-serif text-[1.1rem] italic text-[var(--text)] sm:text-[1.15rem]">
                                 {proof.title}
                               </div>
-                              <div className="font-mono text-[0.68rem] text-[var(--text-secondary)]">
+                              <div className="truncate font-mono text-[0.66rem] text-[var(--text-secondary)] sm:text-[0.68rem]">
                                 Inspect Case Study &amp; Code ↗
                               </div>
                             </div>

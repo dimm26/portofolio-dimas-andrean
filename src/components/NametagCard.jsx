@@ -23,7 +23,7 @@ class WebGLErrorBoundary extends Component {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="flex h-[460px] w-full items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-6 text-center font-mono text-xs text-[var(--text-muted)]">
+        <div className="flex h-[340px] w-full items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-6 text-center font-mono text-xs text-[var(--text-muted)] sm:h-[420px]">
           3D Physics Pass requires WebGL.
         </div>
       );
@@ -527,11 +527,22 @@ function Band({ profile, flipSignal, onFlipStateChange }) {
 
 export default function NametagCard({ profile }) {
   const containerRef = useRef(null);
-  const isInView = useInView(containerRef, { once: true, amount: 0.35 });
+  const isInView = useInView(containerRef, { once: true, amount: 0.25 });
   const isNearViewport = useInView(containerRef, { margin: '250px 0px' });
   const prefersReduced = useReducedMotion();
   const [flipSignal, setFlipSignal] = useState(0);
   const [flipped, setFlipped] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px)');
+    const sync = () => setIsMobile(mq.matches);
+    sync();
+    mq.addEventListener?.('change', sync);
+    return () => mq.removeEventListener?.('change', sync);
+  }, []);
+
+  const triggerFlip = () => setFlipSignal((s) => s + 1);
 
   return (
     <div
@@ -543,10 +554,10 @@ export default function NametagCard({ profile }) {
       onKeyDown={(e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          setFlipSignal((s) => s + 1);
+          triggerFlip();
         }
       }}
-      className="relative z-10 flex h-[470px] w-full flex-col items-center justify-center rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+      className="relative z-10 flex h-[390px] w-full flex-col items-center justify-end rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] sm:h-[430px] lg:h-[470px]"
     >
       <WebGLErrorBoundary>
         <Suspense
@@ -556,63 +567,80 @@ export default function NametagCard({ profile }) {
             </div>
           }
         >
-          <div className="absolute -inset-x-48 -inset-y-44">
+          <div
+            className="absolute inset-x-0 -inset-y-8 sm:-inset-x-8 sm:-inset-y-16 lg:-inset-x-28 lg:-inset-y-32"
+            style={{ touchAction: 'pan-y' }}
+          >
             <Canvas
               frameloop={isNearViewport ? 'always' : 'never'}
-              camera={{ position: [0, 0.3, 19.2], fov: 26 }}
-              dpr={[1, 1.5]}
+              camera={{ position: [0, 0.3, isMobile ? 21.5 : 19.2], fov: 26 }}
+              dpr={[1, isMobile ? 1.25 : 1.5]}
+              style={{ touchAction: 'pan-y' }}
             >
-            <ambientLight intensity={Math.PI * 0.65} />
-            <Physics
-              interpolate
-              gravity={[0, -10, 0]}
-              timeStep={1 / 60}
-              paused={(!isInView || !isNearViewport) && !prefersReduced}
-            >
-              <Band
-                profile={profile}
-                flipSignal={flipSignal}
-                onFlipStateChange={setFlipped}
-              />
-            </Physics>
-            <Environment blur={0.75}>
-              <Lightformer
-                intensity={2.2}
-                color="white"
-                position={[0, -1, 5]}
-                rotation={[0, 0, Math.PI / 3]}
-                scale={[100, 0.1, 1]}
-              />
-              <Lightformer
-                intensity={3}
-                color="white"
-                position={[-1, -1, 1]}
-                rotation={[0, 0, Math.PI / 3]}
-                scale={[100, 0.1, 1]}
-              />
-              <Lightformer
-                intensity={3}
-                color="white"
-                position={[1, 1, 1]}
-                rotation={[0, 0, Math.PI / 3]}
-                scale={[100, 0.1, 1]}
-              />
-              <Lightformer
-                intensity={8}
-                color="white"
-                position={[-10, 0, 14]}
-                rotation={[0, Math.PI / 2, Math.PI / 3]}
-                scale={[100, 10, 1]}
-              />
-            </Environment>
-          </Canvas>
+              <ambientLight intensity={Math.PI * 0.65} />
+              <Physics
+                interpolate
+                gravity={[0, -10, 0]}
+                timeStep={1 / 60}
+                paused={(!isInView || !isNearViewport) && !prefersReduced}
+              >
+                <Band
+                  profile={profile}
+                  flipSignal={flipSignal}
+                  onFlipStateChange={setFlipped}
+                />
+              </Physics>
+              <Environment blur={0.75}>
+                <Lightformer
+                  intensity={2.2}
+                  color="white"
+                  position={[0, -1, 5]}
+                  rotation={[0, 0, Math.PI / 3]}
+                  scale={[100, 0.1, 1]}
+                />
+                <Lightformer
+                  intensity={3}
+                  color="white"
+                  position={[-1, -1, 1]}
+                  rotation={[0, 0, Math.PI / 3]}
+                  scale={[100, 0.1, 1]}
+                />
+                <Lightformer
+                  intensity={3}
+                  color="white"
+                  position={[1, 1, 1]}
+                  rotation={[0, 0, Math.PI / 3]}
+                  scale={[100, 0.1, 1]}
+                />
+                <Lightformer
+                  intensity={8}
+                  color="white"
+                  position={[-10, 0, 14]}
+                  rotation={[0, Math.PI / 2, Math.PI / 3]}
+                  scale={[100, 10, 1]}
+                />
+              </Environment>
+            </Canvas>
           </div>
         </Suspense>
       </WebGLErrorBoundary>
 
-      <p className="pointer-events-none relative z-20 mt-auto pb-1 text-center font-mono text-[0.7rem] text-[var(--text-muted)]">
-        Drag or click pass to flip · {profile.username}
-      </p>
+      <div className="relative z-20 flex flex-col items-center gap-2 pb-1">
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            triggerFlip();
+          }}
+          className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-glass)] px-4 py-1.5 font-mono text-[0.68rem] text-[var(--text)] backdrop-blur-md transition-colors hover:bg-[var(--bg-elevated)] lg:hidden"
+        >
+          <span>{flipped ? 'Show Front Side' : 'Flip Pass to Back'}</span>
+          <span aria-hidden="true">↻</span>
+        </button>
+        <p className="pointer-events-none text-center font-mono text-[0.68rem] text-[var(--text-muted)] sm:text-[0.7rem]">
+          {isMobile ? `Tap pass to flip · ${profile.username}` : `Drag or click pass to flip · ${profile.username}`}
+        </p>
+      </div>
     </div>
   );
 }

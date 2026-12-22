@@ -268,7 +268,7 @@ export default function App() {
             exit={{ opacity: 0, y: 12 }}
             role="status"
             aria-live="polite"
-            className="fixed bottom-16 left-1/2 z-[1200] -translate-x-1/2 rounded-full border border-[var(--border-strong)] bg-[var(--btn-primary-bg)] px-4 py-2 font-mono text-[0.74rem] text-[var(--btn-primary-text)] shadow-[var(--shadow-md)]"
+            className="fixed bottom-[max(72px,calc(env(safe-area-inset-bottom)+56px))] left-1/2 z-[1200] max-w-[calc(100vw-32px)] -translate-x-1/2 rounded-full border border-[var(--border-strong)] bg-[var(--btn-primary-bg)] px-4 py-2 text-center font-mono text-[0.72rem] text-[var(--btn-primary-text)] shadow-[var(--shadow-md)] sm:bottom-16 sm:text-[0.74rem]"
           >
             {toastMsg}
           </motion.div>

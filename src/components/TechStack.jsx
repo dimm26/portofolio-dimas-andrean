@@ -33,7 +33,11 @@ export default function TechStack({ items }) {
             </h2>
           </div>
 
-          <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter tech stack">
+          <div
+            className="no-scrollbar flex max-w-full flex-nowrap gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0"
+            role="tablist"
+            aria-label="Filter tech stack"
+          >
             {FILTERS.map((f) => {
               const active = filter === f.key;
               return (
@@ -41,7 +45,7 @@ export default function TechStack({ items }) {
                   key={f.key}
                   type="button"
                   onClick={() => setFilter(f.key)}
-                  className={`rounded-full border px-3.5 py-1.5 font-mono text-[0.72rem] uppercase tracking-[0.08em] transition-colors ${
+                  className={`min-h-[40px] shrink-0 whitespace-nowrap rounded-full border px-4 py-1.5 font-mono text-[0.72rem] uppercase tracking-[0.08em] transition-colors ${
                     active
                       ? 'border-[var(--btn-primary-bg)] bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)]'
                       : 'border-[var(--border)] text-[var(--text-secondary)] hover:border-[var(--btn-primary-bg)] hover:bg-[var(--btn-primary-bg)] hover:text-[var(--btn-primary-text)]'
@@ -65,7 +69,7 @@ export default function TechStack({ items }) {
             {pills.map((t, i) => (
               <div
                 key={`row1-${t.name}-${i}`}
-                className="inline-flex items-center gap-2.5 rounded-full border border-[var(--border)] bg-[var(--bg-elevated)] px-5 py-3 text-[0.88rem] font-medium"
+                className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--bg-elevated)] px-4 py-2.5 text-[0.82rem] font-medium sm:gap-2.5 sm:px-5 sm:py-3 sm:text-[0.88rem]"
               >
                 {t.icon && (
                   <img
@@ -91,7 +95,7 @@ export default function TechStack({ items }) {
             {pills.map((t, i) => (
               <div
                 key={`row2-${t.name}-${i}`}
-                className="inline-flex items-center gap-2.5 rounded-full border border-[var(--border)] bg-[var(--bg-elevated)] px-5 py-3 text-[0.88rem] font-medium"
+                className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--bg-elevated)] px-4 py-2.5 text-[0.82rem] font-medium sm:gap-2.5 sm:px-5 sm:py-3 sm:text-[0.88rem]"
               >
                 {t.icon && (
                   <img

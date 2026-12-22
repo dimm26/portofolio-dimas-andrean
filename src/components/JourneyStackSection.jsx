@@ -25,7 +25,7 @@ export default function JourneyStackSection({ items }) {
   };
 
   return (
-    <section id="journey-stack" className="py-[clamp(64px,9vw,112px)]">
+    <section id="journey-stack" className="overflow-x-clip py-[clamp(56px,9vw,112px)]">
       <div className="container-editorial">
         {/* Top bar: Label + Mode/Index Pills + Year Range */}
         <motion.div
@@ -33,16 +33,16 @@ export default function JourneyStackSection({ items }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-10 flex flex-wrap items-center justify-between gap-4"
+          className="mb-8 flex flex-wrap items-center justify-between gap-3 sm:mb-10 sm:gap-4"
         >
-          <span className="mono-label">EDUCATION, ENGINEERING &amp; PROJECT HIGHLIGHTS</span>
+          <span className="mono-label">EDUCATION, ENGINEERING &amp; HIGHLIGHTS</span>
 
           <div className="flex flex-wrap items-center gap-2">
             {isStacked && (
               <button
                 type="button"
                 onClick={() => setIsStacked(false)}
-                className="rounded-md border border-[var(--border)] bg-[var(--bg-elevated)] px-2.5 py-0.5 font-mono text-[0.66rem] text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text)]"
+                className="min-h-[36px] rounded-md border border-[var(--border)] bg-[var(--bg-elevated)] px-3 py-1 font-mono text-[0.68rem] text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text)]"
               >
                 Expand All
               </button>
@@ -61,7 +61,7 @@ export default function JourneyStackSection({ items }) {
                     }}
                     aria-label={`Show card ${item.num}: ${item.title}`}
                     aria-pressed={isActive}
-                    className={`rounded-md border px-2 py-0.5 font-mono text-[0.68rem] transition-colors ${
+                    className={`min-h-[36px] min-w-[36px] rounded-md border px-2 py-1 font-mono text-[0.68rem] transition-colors ${
                       isActive
                         ? 'border-[var(--btn-primary-bg)] bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)]'
                         : 'border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--text-muted)] hover:border-[var(--border-strong)] hover:text-[var(--text)]'
@@ -73,7 +73,7 @@ export default function JourneyStackSection({ items }) {
               })}
             </div>
 
-            <span className="ml-2 font-mono text-[0.68rem] text-[var(--text-muted)]">
+            <span className="ml-1 font-mono text-[0.68rem] text-[var(--text-muted)] sm:ml-2">
               2024 – 2026
             </span>
           </div>
@@ -86,7 +86,7 @@ export default function JourneyStackSection({ items }) {
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
           className={`relative mx-auto w-full max-w-[920px] ${
-            isStacked ? 'pt-10' : 'flex flex-col gap-5'
+            isStacked ? 'overflow-hidden pb-4 pt-12 sm:overflow-visible sm:pt-10' : 'flex flex-col gap-5'
           }`}
           style={{ minHeight: isStacked ? '360px' : undefined }}
         >
@@ -95,8 +95,8 @@ export default function JourneyStackSection({ items }) {
             const isFront = !isStacked || offset === 0;
 
             // Stacked coordinates vs flat list coordinates
-            const yOffset = isStacked ? offset * -18 : 0;
-            const scale = isStacked ? 1 - offset * 0.038 : 1;
+            const yOffset = isStacked ? offset * -14 : 0;
+            const scale = isStacked ? 1 - offset * 0.036 : 1;
             const opacity = isStacked ? (offset === 0 ? 1 : Math.max(0.28, 0.72 - offset * 0.18)) : 1;
             const zIndex = isStacked ? total - offset : total - idx;
 
@@ -143,8 +143,8 @@ export default function JourneyStackSection({ items }) {
                     ? 'relative cursor-pointer'
                     : offset === 0
                       ? 'relative cursor-pointer'
-                      : 'pointer-events-auto absolute inset-x-0 top-10 cursor-pointer'
-                } rounded-[var(--radius-lg)] border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-6 shadow-[var(--shadow-lg)] transition-colors hover:border-[var(--text-muted)] sm:p-8`}
+                      : 'pointer-events-auto absolute inset-x-0 top-12 cursor-pointer sm:top-10'
+                } rounded-[var(--radius-lg)] border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-5 shadow-[var(--shadow-lg)] transition-colors hover:border-[var(--text-muted)] sm:p-8`}
               >
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2 font-mono text-[0.72rem] text-[var(--text-muted)]">
                   <span className="inline-flex items-center gap-2">
@@ -171,7 +171,7 @@ export default function JourneyStackSection({ items }) {
                   ))}
                 </ul>
 
-                <div className="flex items-center justify-between border-t border-[var(--border-subtle)] pt-3.5 font-mono text-[0.7rem] text-[var(--text-muted)]">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-3.5 font-mono text-[0.7rem] text-[var(--text-muted)]">
                   {isStacked ? (
                     <div className="flex items-center gap-2">
                       <button
@@ -180,7 +180,7 @@ export default function JourneyStackSection({ items }) {
                           e.stopPropagation();
                           prevCard();
                         }}
-                        className="rounded border border-[var(--border)] px-2 py-0.5 text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text)]"
+                        className="min-h-[38px] rounded border border-[var(--border)] px-3 py-1 text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text)]"
                         aria-label="Previous card"
                       >
                         ‹ Prev
@@ -191,19 +191,19 @@ export default function JourneyStackSection({ items }) {
                           e.stopPropagation();
                           nextCard();
                         }}
-                        className="rounded border border-[var(--border)] px-2 py-0.5 text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text)]"
+                        className="min-h-[38px] rounded border border-[var(--border)] px-3 py-1 text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text)]"
                         aria-label="Next card"
                       >
                         Next ›
                       </button>
                     </div>
                   ) : (
-                    <span>Click card to stack ↑</span>
+                    <span>Tap card to stack ↑</span>
                   )}
 
                   <span>
                     {item.num} / {String(total).padStart(2, '0')}
-                    {isStacked ? ' · Click card to stack ⌄' : ''}
+                    {isStacked ? <span className="hidden sm:inline"> · Click card to stack ⌄</span> : ''}
                   </span>
                 </div>
               </motion.article>

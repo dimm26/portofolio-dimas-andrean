@@ -42,7 +42,10 @@ function SpaceOrbitCanvas() {
     };
 
     function buildGalaxy() {
-      const bgCount = Math.min(240, Math.max(120, Math.floor((width * height) / 6500)));
+      const isSmall = width < 640;
+      const bgCount = isSmall
+        ? 85
+        : Math.min(240, Math.max(120, Math.floor((width * height) / 6500)));
       bgStars = Array.from({ length: bgCount }, () => {
         const roll = Math.random();
         const sprite =
@@ -59,8 +62,8 @@ function SpaceOrbitCanvas() {
         };
       });
 
-      // Build 3D logarithmic spiral galaxy (~1,150 glowing green & white particles)
-      const count = 1150;
+      // Build 3D logarithmic spiral galaxy (lighter count on mobile for 60fps battery efficiency)
+      const count = isSmall ? 460 : 1150;
       const arms = 2;
       galaxyParticles = Array.from({ length: count }, (_, i) => {
         const isCore = i < 200;
@@ -199,6 +202,7 @@ function SpaceOrbitCanvas() {
     }
 
     const onMove = (e) => {
+      if (e.pointerType === 'touch') return;
       const rect = canvas.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
       pointer.tx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
@@ -301,11 +305,16 @@ export default function ResumeSection({ profile, resumeUrl, onToast }) {
 
   useEffect(() => {
     if (!modalOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const onKey = (e) => {
       if (e.key === 'Escape') setModalOpen(false);
     };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKey);
+    };
   }, [modalOpen]);
 
   const readinessCount =
@@ -342,7 +351,7 @@ export default function ResumeSection({ profile, resumeUrl, onToast }) {
   return (
     <section
       id="resume"
-      className="relative overflow-hidden bg-[#050508] py-[clamp(100px,13vw,165px)] text-zinc-100"
+      className="relative overflow-x-clip bg-[#050508] py-[clamp(80px,13vw,165px)] text-zinc-100"
     >
       {/* Interactive Dotted-Light Space & Orbiting Planets Background */}
       <SpaceOrbitCanvas />
@@ -378,7 +387,7 @@ export default function ResumeSection({ profile, resumeUrl, onToast }) {
           className="relative my-4 flex w-full max-w-[490px] items-stretch justify-center select-none"
         >
           {/* Main Left Ticket Body */}
-          <div className="relative flex w-[66%] flex-col justify-between overflow-hidden rounded-l-2xl border border-r-0 border-white/15 bg-gradient-to-br from-[#191920] via-[#121217] to-[#0c0c10] p-5 text-left text-zinc-100 shadow-[0_24px_60px_rgba(0,0,0,0.6)]">
+          <div className="relative flex w-[61%] flex-col justify-between overflow-hidden rounded-l-2xl border border-r-0 border-white/15 bg-gradient-to-br from-[#191920] via-[#121217] to-[#0c0c10] p-3.5 text-left text-zinc-100 shadow-[0_24px_60px_rgba(0,0,0,0.6)] sm:w-[66%] sm:p-5">
             {/* Subtle 3D geometric ambient shapes inside ticket */}
             <div
               aria-hidden="true"
@@ -450,9 +459,9 @@ export default function ResumeSection({ profile, resumeUrl, onToast }) {
                   }
                 }}
                 aria-label="Drag or click stub to tear ticket and send a direct message"
-                className="relative flex w-[34%] cursor-grab touch-none flex-col justify-between overflow-hidden rounded-r-2xl border border-l-0 border-white/15 bg-gradient-to-b from-[#1e1e26] to-[#121217] p-4 text-left text-zinc-100 shadow-[0_24px_60px_rgba(0,0,0,0.6)]"
+                className="relative flex w-[39%] cursor-grab touch-none flex-col justify-between overflow-hidden rounded-r-2xl border border-l-0 border-white/15 bg-gradient-to-b from-[#1e1e26] to-[#121217] p-3 text-left text-zinc-100 shadow-[0_24px_60px_rgba(0,0,0,0.6)] sm:w-[34%] sm:p-4"
               >
-                <div className="flex items-start justify-between gap-1 font-mono text-[0.55rem] uppercase tracking-[0.12em] text-zinc-400">
+                <div className="flex items-start justify-between gap-1 font-mono text-[0.54rem] uppercase tracking-[0.1em] text-zinc-400 sm:text-[0.55rem] sm:tracking-[0.12em]">
                   <span>
                     DIRECT
                     <br />
@@ -463,11 +472,11 @@ export default function ResumeSection({ profile, resumeUrl, onToast }) {
                   </span>
                 </div>
 
-                <div className="my-4">
-                  <div className="font-serif text-[1.2rem] italic leading-tight text-white">
+                <div className="my-3 sm:my-4">
+                  <div className="font-serif text-[1.08rem] italic leading-tight text-white sm:text-[1.2rem]">
                     Admit One
                   </div>
-                  <div className="mt-1 font-mono text-[0.58rem] leading-snug text-zinc-400">
+                  <div className="mt-1 font-mono text-[0.55rem] leading-snug text-zinc-400 sm:text-[0.58rem]">
                     IT Junior, Data Eng &amp; UI/UX
                   </div>
                 </div>
@@ -483,7 +492,7 @@ export default function ResumeSection({ profile, resumeUrl, onToast }) {
                       />
                     ))}
                   </div>
-                  <div className="font-mono text-[0.54rem] text-zinc-400">← Tear Stub · DA-2026</div>
+                  <div className="font-mono text-[0.5rem] text-zinc-400 sm:text-[0.54rem]">← Tear Stub · DA-2026</div>
                 </div>
               </motion.div>
             ) : (
@@ -492,7 +501,7 @@ export default function ResumeSection({ profile, resumeUrl, onToast }) {
                 initial={{ x: 24, y: 12, rotate: 12, opacity: 1 }}
                 animate={{ x: 140, y: 110, rotate: 32, opacity: 0 }}
                 transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-                className="pointer-events-none flex w-[34%] flex-col justify-between rounded-r-2xl border border-l-0 border-white/15 bg-[#191920] p-4 text-left text-zinc-100"
+                className="pointer-events-none flex w-[39%] flex-col justify-between rounded-r-2xl border border-l-0 border-white/15 bg-[#191920] p-3 text-left text-zinc-100 sm:w-[34%] sm:p-4"
               >
                 <div className="font-serif text-lg italic text-white">Admit One</div>
                 <div className="font-mono text-[0.55rem] text-emerald-300">Torn ✓</div>
@@ -535,13 +544,13 @@ export default function ResumeSection({ profile, resumeUrl, onToast }) {
         )}
 
         {/* Bottom Pill Action Row */}
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+        <div className="mt-6 flex w-full max-w-[490px] flex-col items-stretch justify-center gap-2.5 sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
           <a
             href={`mailto:${profile.email}`}
-            className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-[#121218]/90 px-5 py-2.5 font-mono text-[0.76rem] text-zinc-100 backdrop-blur-md transition-colors hover:border-white"
+            className="inline-flex min-h-[44px] max-w-full items-center justify-center gap-2 rounded-full border border-white/25 bg-[#121218]/90 px-4 py-2.5 font-mono text-[0.72rem] text-zinc-100 backdrop-blur-md transition-colors hover:border-white sm:px-5 sm:text-[0.76rem]"
           >
-            <span>{profile.email}</span>
-            <span aria-hidden="true">↗</span>
+            <span className="truncate">{profile.email}</span>
+            <span aria-hidden="true" className="shrink-0">↗</span>
           </a>
 
           <motion.button
@@ -549,7 +558,7 @@ export default function ResumeSection({ profile, resumeUrl, onToast }) {
             whileHover={{ y: -2 }}
             whileTap={{ scale: 0.97 }}
             onClick={() => setModalOpen(true)}
-            className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-[0.8rem] font-medium text-zinc-950 transition-opacity hover:opacity-90"
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-white px-5 py-2.5 text-[0.82rem] font-medium text-zinc-950 transition-opacity hover:opacity-90 sm:text-[0.8rem]"
           >
             <span>Send Interactive Message</span>
             <span aria-hidden="true">→</span>
@@ -558,7 +567,7 @@ export default function ResumeSection({ profile, resumeUrl, onToast }) {
           <a
             href={resumeUrl}
             download
-            className="inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 font-mono text-[0.74rem] text-zinc-400 transition-colors hover:text-zinc-100"
+            className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full px-4 py-2.5 font-mono text-[0.74rem] text-zinc-400 transition-colors hover:text-zinc-100"
           >
             View Resume
           </a>
@@ -578,26 +587,26 @@ export default function ResumeSection({ profile, resumeUrl, onToast }) {
             onClick={(e) => {
               if (e.target === e.currentTarget) setModalOpen(false);
             }}
-            className="fixed inset-0 z-[900] grid place-items-center bg-black/65 p-4 backdrop-blur-md"
+            className="fixed inset-0 z-[900] grid place-items-center bg-black/65 p-2.5 backdrop-blur-md sm:p-4"
           >
             <motion.div
               initial={{ opacity: 0, y: 20, scale: 0.96 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 12, scale: 0.97 }}
               transition={{ type: 'spring', stiffness: 300, damping: 26 }}
-              className="no-scrollbar relative grid max-h-[90vh] w-full max-w-[780px] grid-cols-1 overflow-y-auto rounded-[22px] border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-left shadow-[var(--shadow-lg)] md:grid-cols-[0.88fr_1.12fr]"
+              className="no-scrollbar relative grid max-h-[92dvh] w-full max-w-[780px] grid-cols-1 overflow-y-auto overscroll-contain rounded-[22px] border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-left shadow-[var(--shadow-lg)] md:grid-cols-[0.88fr_1.12fr]"
             >
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
                 aria-label="Close inquiry modal"
-                className="absolute right-4 top-4 z-10 grid h-8 w-8 place-items-center rounded-full border border-[var(--border)] bg-[var(--bg-subtle)] text-xs text-[var(--text-secondary)] transition-colors hover:text-[var(--text)]"
+                className="absolute right-3 top-3 z-10 grid h-10 w-10 place-items-center rounded-full border border-[var(--border)] bg-[var(--bg-subtle)] text-xs text-[var(--text-secondary)] transition-colors hover:text-[var(--text)] sm:right-4 sm:top-4 sm:h-8 sm:w-8"
               >
                 ✕
               </button>
 
               {/* Left Info Panel */}
-              <div className="flex flex-col justify-between gap-6 border-b border-[var(--border)] bg-[var(--bg-subtle)]/55 p-6 sm:p-7 md:border-b-0 md:border-r">
+              <div className="flex flex-col justify-between gap-5 border-b border-[var(--border)] bg-[var(--bg-subtle)]/55 p-5 sm:gap-6 sm:p-7 md:border-b-0 md:border-r">
                 <div>
                   <div className="mono-label mb-2">DIRECT INQUIRY</div>
                   <h3
@@ -660,7 +669,7 @@ export default function ResumeSection({ profile, resumeUrl, onToast }) {
               </div>
 
               {/* Right Form Panel */}
-              <form onSubmit={handleSubmitInquiry} className="grid gap-4 p-6 sm:p-7">
+              <form onSubmit={handleSubmitInquiry} className="grid gap-4 p-5 sm:p-7">
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <div className="grid gap-1">
                     <label className="font-mono text-[0.64rem] uppercase tracking-[0.12em] text-[var(--text-muted)]">
@@ -672,7 +681,7 @@ export default function ResumeSection({ profile, resumeUrl, onToast }) {
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Alex Rivera"
                       required
-                      className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] px-3 py-2 text-[0.84rem] focus:border-[var(--text)] focus:outline-none"
+                      className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] px-3 py-2.5 text-base focus:border-[var(--text)] focus:outline-none sm:py-2 sm:text-[0.84rem]"
                     />
                   </div>
                   <div className="grid gap-1">
@@ -685,7 +694,7 @@ export default function ResumeSection({ profile, resumeUrl, onToast }) {
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="alex@company.com"
                       required
-                      className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] px-3 py-2 text-[0.84rem] focus:border-[var(--text)] focus:outline-none"
+                      className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] px-3 py-2.5 text-base focus:border-[var(--text)] focus:outline-none sm:py-2 sm:text-[0.84rem]"
                     />
                   </div>
                 </div>
@@ -700,7 +709,7 @@ export default function ResumeSection({ profile, resumeUrl, onToast }) {
                       value={company}
                       onChange={(e) => setCompany(e.target.value)}
                       placeholder="Studio, Startup or Self"
-                      className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] px-3 py-2 text-[0.84rem] focus:border-[var(--text)] focus:outline-none"
+                      className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] px-3 py-2.5 text-base focus:border-[var(--text)] focus:outline-none sm:py-2 sm:text-[0.84rem]"
                     />
                   </div>
                   <div className="grid gap-1">
@@ -710,7 +719,7 @@ export default function ResumeSection({ profile, resumeUrl, onToast }) {
                     <select
                       value={timeline}
                       onChange={(e) => setTimeline(e.target.value)}
-                      className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] px-3 py-2 text-[0.84rem] focus:border-[var(--text)] focus:outline-none"
+                      className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] px-3 py-2.5 text-base focus:border-[var(--text)] focus:outline-none sm:py-2 sm:text-[0.84rem]"
                     >
                       <option value="1-2 Months">1–2 Months</option>
                       <option value="2-4 Weeks">2–4 Weeks</option>
@@ -731,7 +740,7 @@ export default function ResumeSection({ profile, resumeUrl, onToast }) {
                           key={sc}
                           type="button"
                           onClick={() => setScope(sc)}
-                          className={`rounded-full border px-3 py-1 text-[0.72rem] transition-colors ${
+                          className={`min-h-[36px] rounded-full border px-3 py-1.5 text-[0.74rem] transition-colors sm:min-h-0 sm:py-1 sm:text-[0.72rem] ${
                             active
                               ? 'border-[var(--btn-primary-bg)] bg-[var(--btn-primary-bg)] font-medium text-[var(--btn-primary-text)]'
                               : 'border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--text-secondary)] hover:text-[var(--text)]'
@@ -756,17 +765,17 @@ export default function ResumeSection({ profile, resumeUrl, onToast }) {
                     onChange={(e) => setBrief(e.target.value)}
                     placeholder="Share what you are building, key deliverables, or collaboration details..."
                     required
-                    className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] px-3 py-2 text-[0.84rem] focus:border-[var(--text)] focus:outline-none"
+                    className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] px-3 py-2.5 text-base focus:border-[var(--text)] focus:outline-none sm:py-2 sm:text-[0.84rem]"
                   />
                 </div>
 
-                <div className="flex items-center justify-between pt-1">
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
                   <span className="font-mono text-[0.64rem] text-[var(--text-muted)]">
                     * Required fields
                   </span>
                   <button
                     type="submit"
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[var(--btn-primary-bg)] px-5 py-2.5 text-[0.8rem] font-medium text-[var(--btn-primary-text)] transition-opacity hover:opacity-90"
+                    className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-full bg-[var(--btn-primary-bg)] px-5 py-2.5 text-[0.82rem] font-medium text-[var(--btn-primary-text)] transition-opacity hover:opacity-90 sm:w-auto sm:text-[0.8rem]"
                   >
                     Send Inquiry
                   </button>

@@ -22,7 +22,16 @@ export default function CredentialsSection({ items }) {
   const [folderOpen, setFolderOpen] = useState(false);
   const [autoPlay, setAutoPlay] = useState(true);
   const [proximity, setProximity] = useState(0); // 0..1 as cursor approaches folder
+  const [isMobile, setIsMobile] = useState(false);
   const folderStageRef = useRef(null);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 639px)');
+    const sync = () => setIsMobile(mq.matches);
+    sync();
+    mq.addEventListener?.('change', sync);
+    return () => mq.removeEventListener?.('change', sync);
+  }, []);
 
   // Smooth 3D cursor tilt + specular light tracking for the folder
   const rawX = useMotionValue(0.5);
@@ -39,7 +48,7 @@ export default function CredentialsSection({ items }) {
   });
 
   const handleStageMove = (e) => {
-    if (prefersReduced || !folderStageRef.current) return;
+    if (prefersReduced || e.pointerType === 'touch' || !folderStageRef.current) return;
     const rect = folderStageRef.current.getBoundingClientRect();
     const nx = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
     const ny = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
@@ -78,7 +87,7 @@ export default function CredentialsSection({ items }) {
   const glowIntensity = folderOpen ? 1 : proximity;
 
   return (
-    <section id="credentials" className="py-[clamp(80px,11vw,140px)]">
+    <section id="credentials" className="overflow-x-clip py-[clamp(72px,11vw,140px)]">
       <div className="container-editorial">
         {/* Header */}
         <motion.div
@@ -108,9 +117,13 @@ export default function CredentialsSection({ items }) {
             <div
               ref={folderStageRef}
               onPointerMove={handleStageMove}
-              onMouseEnter={() => setFolderOpen(true)}
-              onMouseLeave={handleStageLeave}
-              className="relative flex h-[280px] w-full max-w-[340px] items-end justify-center pb-5 [perspective:1100px]"
+              onPointerEnter={(e) => {
+                if (e.pointerType !== 'touch') setFolderOpen(true);
+              }}
+              onPointerLeave={(e) => {
+                if (e.pointerType !== 'touch') handleStageLeave();
+              }}
+              className="relative flex h-[320px] w-full max-w-[340px] items-end justify-center pb-5 pt-10 [perspective:1100px] sm:h-[295px]"
             >
               {/* Reactive Ambient Glow Aura (brightens as cursor approaches folder) */}
               <motion.div
@@ -174,8 +187,8 @@ export default function CredentialsSection({ items }) {
                       animate={
                         folderOpen
                           ? {
-                              x: item.pos.x,
-                              y: item.pos.y,
+                              x: isMobile ? item.pos.x * 0.72 : item.pos.x,
+                              y: isMobile ? item.pos.y * 0.88 : item.pos.y,
                               rotate: item.pos.rotate,
                               opacity: 1,
                               scale: 1,
@@ -196,7 +209,7 @@ export default function CredentialsSection({ items }) {
                       }}
                       onClick={() => setActiveIdx(idx)}
                       style={{ pointerEvents: folderOpen ? 'auto' : 'none' }}
-                      className={`absolute cursor-grab whitespace-nowrap rounded-lg border px-3 py-1.5 font-mono text-[0.68rem] shadow-[0_10px_25px_rgba(0,0,0,0.45)] transition-colors ${
+                      className={`absolute max-w-[165px] cursor-grab truncate whitespace-nowrap rounded-lg border px-3 py-1.5 font-mono text-[0.66rem] shadow-[0_10px_25px_rgba(0,0,0,0.45)] transition-colors sm:max-w-none sm:text-[0.68rem] ${
                         isActive
                           ? 'z-30 border-white bg-white font-semibold text-zinc-950'
                           : 'border-white/15 bg-[#1b1b22] text-zinc-200 hover:border-emerald-400/50'
@@ -301,8 +314,8 @@ export default function CredentialsSection({ items }) {
               </motion.button>
             </div>
 
-            <p className="mt-1 font-mono text-[0.68rem] text-[var(--text-muted)]">
-              Hover folder · drag or click floating notes
+            <p className="mt-1 text-center font-mono text-[0.68rem] text-[var(--text-muted)]">
+              {isMobile ? 'Tap folder to open · tap notes to switch' : 'Hover folder · drag or click floating notes'}
             </p>
           </div>
 
@@ -332,7 +345,7 @@ export default function CredentialsSection({ items }) {
                   type="button"
                   onClick={() => setAutoPlay((p) => !p)}
                   aria-pressed={!autoPlay}
-                  className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--bg-elevated)] px-2.5 py-1 font-mono text-[0.66rem] text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text)]"
+                  className="inline-flex min-h-[36px] items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--bg-elevated)] px-3 py-1 font-mono text-[0.68rem] text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text)] sm:min-h-0 sm:px-2.5 sm:text-[0.66rem]"
                 >
                   <span>{autoPlay ? '⏸' : '▶'}</span>
                   <span>{autoPlay ? 'Auto' : 'Hold'}</span>
@@ -342,7 +355,7 @@ export default function CredentialsSection({ items }) {
                   type="button"
                   onClick={prev}
                   aria-label="Previous endorsement"
-                  className="grid h-7 w-7 place-items-center rounded-md border border-[var(--border)] bg-[var(--bg-elevated)] text-xs text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text)]"
+                  className="grid h-9 w-9 place-items-center rounded-md border border-[var(--border)] bg-[var(--bg-elevated)] text-sm text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text)] sm:h-7 sm:w-7 sm:text-xs"
                 >
                   ‹
                 </button>
@@ -350,7 +363,7 @@ export default function CredentialsSection({ items }) {
                   type="button"
                   onClick={next}
                   aria-label="Next endorsement"
-                  className="grid h-7 w-7 place-items-center rounded-md border border-[var(--border)] bg-[var(--bg-elevated)] text-xs text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text)]"
+                  className="grid h-9 w-9 place-items-center rounded-md border border-[var(--border)] bg-[var(--bg-elevated)] text-sm text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text)] sm:h-7 sm:w-7 sm:text-xs"
                 >
                   ›
                 </button>

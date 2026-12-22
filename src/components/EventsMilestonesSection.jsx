@@ -20,7 +20,9 @@ function StarfieldCanvas() {
     let needsIdleDraw = true;
 
     function buildStars() {
-      const count = Math.min(480, Math.max(280, Math.floor((width * height) / 2800)));
+      const cap = width < 640 ? 130 : 480;
+      const floor = width < 640 ? 80 : 280;
+      const count = Math.min(cap, Math.max(floor, Math.floor((width * height) / 2800)));
       stars = Array.from({ length: count }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
@@ -158,7 +160,7 @@ function StarfieldCanvas() {
 
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
-      <canvas ref={canvasRef} className="sticky top-0 h-[100vh] w-full" />
+      <canvas ref={canvasRef} className="sticky top-0 h-[100svh] w-full" />
     </div>
   );
 }
@@ -198,15 +200,15 @@ function EventCard({ item, index, onInspect }) {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/95 via-black/45 to-transparent"
       />
-      <div className="absolute inset-x-0 bottom-0 flex flex-col gap-1.5 p-6 text-zinc-100">
+      <div className="absolute inset-x-0 bottom-0 flex flex-col gap-1.5 p-5 text-zinc-100 sm:p-6">
         <div className="font-mono text-[0.62rem] uppercase tracking-[0.14em] text-zinc-300/80">
           {item.category}
         </div>
-        <h3 className="font-serif text-[1.35rem] italic font-normal leading-snug">
+        <h3 className="font-serif text-[1.28rem] italic font-normal leading-snug sm:text-[1.35rem]">
           {item.title}
         </h3>
         <div className="pt-0.5 font-mono text-[0.66rem] text-zinc-300/85">
-          Press Enter or click to inspect ↗
+          Tap to inspect ↗
         </div>
       </div>
     </motion.article>
@@ -221,23 +223,28 @@ export default function EventsMilestonesSection({ items, profile }) {
 
   useEffect(() => {
     if (!selectedEvent) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const onKey = (e) => {
       if (e.key === 'Escape') setSelectedEvent(null);
     };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKey);
+    };
   }, [selectedEvent]);
 
   return (
     <section
       id="events-milestones"
-      className="relative overflow-x-clip bg-[#050507] pb-[32vh] pt-[24vh] text-zinc-100"
+      className="relative overflow-x-clip bg-[#050507] py-20 text-zinc-100 sm:py-28 lg:pb-[32vh] lg:pt-[24vh]"
     >
       <StarfieldCanvas />
 
-      <div className="container-editorial relative z-10 grid grid-cols-1 items-start gap-12 lg:grid-cols-[1fr_minmax(320px,380px)_1fr]">
-        {/* Left Floating Cards Column: starts well below initial viewport so center card appears alone first */}
-        <div className="order-2 flex flex-col items-center gap-48 lg:order-1 lg:items-end lg:gap-72 lg:pt-[85vh]">
+      <div className="container-editorial relative z-10 grid grid-cols-1 items-start gap-8 sm:gap-12 lg:grid-cols-[1fr_minmax(320px,380px)_1fr]">
+        {/* Left Floating Cards Column: starts well below initial viewport on desktop */}
+        <div className="order-2 flex flex-col items-center gap-8 sm:gap-12 lg:order-1 lg:items-end lg:gap-72 lg:pt-[85vh]">
           {leftItems.map((item, idx) => (
             <EventCard key={item.id} item={item} index={idx} onInspect={setSelectedEvent} />
           ))}
@@ -263,15 +270,7 @@ export default function EventsMilestonesSection({ items, profile }) {
 
             <p className="mb-5 text-[0.84rem] leading-[1.65] text-zinc-400">
               A curated visual archive of moments, campus showcases, workshops, and behind-the-scenes
-              snapshots. Scroll or use{' '}
-              <kbd className="rounded border border-white/20 px-1 font-mono text-[0.72rem] text-zinc-200">
-                Tab
-              </kbd>{' '}
-              and{' '}
-              <kbd className="rounded border border-white/20 px-1 font-mono text-[0.72rem] text-zinc-200">
-                Enter
-              </kbd>{' '}
-              to read the full post and inspect photos.
+              snapshots. Tap any frame to read the full post and inspect photos.
             </p>
 
             <div className="mb-5 border-b border-white/10 pb-5 font-mono text-[0.65rem] uppercase tracking-[0.16em] text-zinc-400">
@@ -300,7 +299,7 @@ export default function EventsMilestonesSection({ items, profile }) {
         </div>
 
         {/* Right Floating Cards Column */}
-        <div className="order-3 flex flex-col items-center gap-48 lg:items-start lg:gap-72 lg:pt-[115vh]">
+        <div className="order-3 flex flex-col items-center gap-8 sm:gap-12 lg:items-start lg:gap-72 lg:pt-[115vh]">
           {rightItems.map((item, idx) => (
             <EventCard key={item.id} item={item} index={idx} onInspect={setSelectedEvent} />
           ))}
@@ -320,25 +319,25 @@ export default function EventsMilestonesSection({ items, profile }) {
             onClick={(e) => {
               if (e.target === e.currentTarget) setSelectedEvent(null);
             }}
-            className="fixed inset-0 z-[900] grid place-items-center bg-black/60 p-5 backdrop-blur-md"
+            className="fixed inset-0 z-[900] grid place-items-center bg-black/60 p-2.5 backdrop-blur-md sm:p-5"
           >
             <motion.div
               initial={{ opacity: 0, y: 18, scale: 0.97 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 12, scale: 0.98 }}
               transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-              className="no-scrollbar relative flex max-h-[88vh] w-full max-w-[740px] flex-col overflow-y-auto overscroll-contain rounded-[var(--radius-lg)] border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--text)] shadow-[var(--shadow-lg)]"
+              className="no-scrollbar relative flex max-h-[92dvh] w-full max-w-[740px] flex-col overflow-y-auto overscroll-contain rounded-[var(--radius-lg)] border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--text)] shadow-[var(--shadow-lg)] sm:max-h-[88vh]"
             >
               <button
                 type="button"
                 onClick={() => setSelectedEvent(null)}
                 aria-label="Close modal"
-                className="absolute right-4 top-4 z-10 grid h-8 w-8 place-items-center rounded-full border border-white/20 bg-black/60 text-white backdrop-blur-md transition-colors hover:bg-black/80"
+                className="absolute right-3 top-3 z-10 grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-black/65 text-white backdrop-blur-md transition-colors hover:bg-black/80 sm:right-4 sm:top-4 sm:h-8 sm:w-8"
               >
                 ✕
               </button>
 
-              <div className="h-[clamp(220px,42vh,380px)] w-full shrink-0 overflow-hidden border-b border-[var(--border)] bg-[var(--bg-subtle)]">
+              <div className="h-[clamp(200px,36dvh,380px)] w-full shrink-0 overflow-hidden border-b border-[var(--border)] bg-[var(--bg-subtle)]">
                 <img
                   src={selectedEvent.image}
                   alt={selectedEvent.title}
@@ -346,7 +345,7 @@ export default function EventsMilestonesSection({ items, profile }) {
                 />
               </div>
 
-              <div className="flex flex-col gap-5 p-7 sm:p-9">
+              <div className="flex flex-col gap-4 p-5 sm:gap-5 sm:p-9">
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div className="space-y-1.5">
                     <div className="mono-label">{selectedEvent.category}</div>

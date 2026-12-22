@@ -25,18 +25,18 @@ export default function Footer({ profile }) {
   }, [profile.timezone]);
 
   return (
-    <footer className="border-t border-[var(--border)] py-10 pb-24 font-mono text-[0.74rem] text-[var(--text-muted)]">
-      <div className="container-editorial flex flex-wrap items-center justify-between gap-4">
+    <footer className="border-t border-[var(--border)] pb-[max(92px,calc(env(safe-area-inset-bottom)+76px))] pt-10 font-mono text-[0.74rem] text-[var(--text-muted)] sm:pb-24">
+      <div className="container-editorial flex flex-col items-center justify-between gap-4 text-center sm:flex-row sm:flex-wrap sm:text-left">
         <span>© 2026 {profile.name}</span>
 
-        <div className="flex flex-wrap gap-4">
+        <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
           {profile.socials.map((s) => (
             <a
               key={s.label}
               href={s.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="transition-colors hover:text-[var(--text)]"
+              className="inline-flex min-h-[36px] items-center transition-colors hover:text-[var(--text)]"
             >
               {s.label} ↗
             </a>
@@ -48,7 +48,7 @@ export default function Footer({ profile }) {
         <button
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="rounded-full px-3.5 py-2 text-[0.72rem] text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text)]"
+          className="inline-flex min-h-[40px] items-center rounded-full px-4 py-2 text-[0.72rem] text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text)]"
         >
           Back to top ↑
         </button>

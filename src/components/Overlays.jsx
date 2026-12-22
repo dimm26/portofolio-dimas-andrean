@@ -138,13 +138,13 @@ export function FloatingDocks({ onOpenShortcuts, onToast }) {
         </button>
       </div>
 
-      <div className="fixed bottom-4 right-4 z-[450]">
+      <div className="fixed bottom-[max(16px,env(safe-area-inset-bottom))] right-4 z-[450]">
         <button
           type="button"
           onClick={toggleSound}
           aria-pressed={playing}
           aria-label="Toggle ambient soundscape"
-          className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-2 font-mono text-[0.7rem] shadow-[var(--shadow-sm)] backdrop-blur-md transition-colors ${
+          className={`inline-flex h-11 w-11 items-center justify-center gap-2 rounded-full border font-mono text-[0.78rem] shadow-[var(--shadow-sm)] backdrop-blur-md transition-colors sm:h-auto sm:w-auto sm:px-3.5 sm:py-2 sm:text-[0.7rem] ${
             playing
               ? 'border-[var(--accent-border)] bg-[var(--accent-muted)] text-[var(--text)]'
               : 'border-[var(--border)] bg-[var(--bg-glass)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text)]'
@@ -203,6 +203,15 @@ export function CommandPalette({ open, onClose, profile, onToggleTheme }) {
     );
   }, [actions, query]);
 
+  useEffect(() => {
+    if (!open) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [open]);
+
   const handleQueryChange = (e) => {
     setQuery(e.target.value);
     setSelected(0);
@@ -237,7 +246,7 @@ export function CommandPalette({ open, onClose, profile, onToggleTheme }) {
           onClick={(e) => {
             if (e.target === e.currentTarget) onClose();
           }}
-          className="fixed inset-0 z-[900] grid place-items-center bg-black/55 p-5 backdrop-blur-md"
+          className="fixed inset-0 z-[900] grid place-items-start bg-black/55 p-3 pt-[12vh] backdrop-blur-md sm:place-items-center sm:p-5 sm:pt-5"
         >
           <motion.div
             initial={{ opacity: 0, y: 14, scale: 0.98 }}
@@ -245,20 +254,28 @@ export function CommandPalette({ open, onClose, profile, onToggleTheme }) {
             exit={{ opacity: 0, y: 10, scale: 0.98 }}
             className="w-full max-w-[560px] overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border-strong)] bg-[var(--bg-elevated)] shadow-[var(--shadow-lg)]"
           >
-            <div className="flex items-center gap-3 border-b border-[var(--border)] px-5 py-3.5">
-              <span className="mono-label">⌘K</span>
+            <div className="flex items-center gap-3 border-b border-[var(--border)] px-4 py-3 sm:px-5 sm:py-3.5">
+              <span className="mono-label shrink-0">⌘K</span>
               <input
                 autoFocus
                 type="text"
                 value={query}
                 onChange={handleQueryChange}
                 onKeyDown={handleKeyDown}
-                placeholder="Jump to section, toggle theme, open links..."
-                className="w-full bg-transparent text-[0.92rem] text-[var(--text)] focus:outline-none"
+                placeholder="Jump to section, theme, links..."
+                className="w-full bg-transparent text-base text-[var(--text)] focus:outline-none sm:text-[0.92rem]"
               />
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label="Close quick jump"
+                className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-[var(--border)] text-xs text-[var(--text-secondary)] sm:hidden"
+              >
+                ✕
+              </button>
             </div>
 
-            <div className="no-scrollbar max-h-[320px] overflow-y-auto p-2">
+            <div className="no-scrollbar max-h-[56dvh] overflow-y-auto overscroll-contain p-2 sm:max-h-[320px]">
               {filtered.length ? (
                 filtered.map((item, idx) => (
                   <button
@@ -268,14 +285,14 @@ export function CommandPalette({ open, onClose, profile, onToggleTheme }) {
                       onClose();
                       item.run();
                     }}
-                    className={`flex w-full items-center justify-between rounded-[var(--radius-sm)] px-3.5 py-2.5 text-left text-[0.86rem] transition-colors ${
+                    className={`flex min-h-[44px] w-full items-center justify-between gap-2 rounded-[var(--radius-sm)] px-3.5 py-2.5 text-left text-[0.86rem] transition-colors ${
                       idx === selected
                         ? 'bg-[var(--bg-subtle)] text-[var(--text)]'
                         : 'text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text)]'
                     }`}
                   >
-                    <span>{item.label}</span>
-                    <span className="font-mono text-[0.66rem] text-[var(--text-muted)]">
+                    <span className="truncate">{item.label}</span>
+                    <span className="shrink-0 font-mono text-[0.66rem] text-[var(--text-muted)]">
                       {item.meta}
                     </span>
                   </button>
@@ -324,7 +341,7 @@ export function ShortcutsModal({ open, onClose }) {
           onClick={(e) => {
             if (e.target === e.currentTarget) onClose();
           }}
-          className="fixed inset-0 z-[900] grid place-items-center bg-black/55 p-5 backdrop-blur-md"
+          className="fixed inset-0 z-[900] grid place-items-center bg-black/55 p-3 backdrop-blur-md sm:p-5"
         >
           <motion.div
             initial={{ opacity: 0, y: 14, scale: 0.98 }}
@@ -332,7 +349,7 @@ export function ShortcutsModal({ open, onClose }) {
             exit={{ opacity: 0, y: 10, scale: 0.98 }}
             className="w-full max-w-[520px] overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border-strong)] bg-[var(--bg-elevated)] shadow-[var(--shadow-lg)]"
           >
-            <div className="flex items-center justify-between border-b border-[var(--border)] px-6 py-4">
+            <div className="flex items-center justify-between border-b border-[var(--border)] px-5 py-3.5 sm:px-6 sm:py-4">
               <h3 id="shortcutModalTitle" className="mono-label">
                 KEYBOARD NAVIGATION
               </h3>
@@ -340,14 +357,14 @@ export function ShortcutsModal({ open, onClose }) {
                 type="button"
                 onClick={onClose}
                 aria-label="Close shortcuts"
-                className="grid h-8 w-8 place-items-center rounded-full border border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text)]"
+                className="grid h-10 w-10 place-items-center rounded-full border border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text)] sm:h-8 sm:w-8"
               >
                 ✕
               </button>
             </div>
-            <div className="grid gap-3 p-6">
+            <div className="grid gap-3 p-5 sm:p-6">
               {rows.map(([label, key]) => (
-                <div key={label} className="flex items-center justify-between text-[0.86rem]">
+                <div key={label} className="flex flex-wrap items-center justify-between gap-2 text-[0.86rem]">
                   <span className="text-[var(--text-secondary)]">{label}</span>
                   <kbd className="rounded border border-[var(--border)] bg-[var(--bg-subtle)] px-2 py-0.5 font-mono text-[0.72rem] text-[var(--text)]">
                     {key}

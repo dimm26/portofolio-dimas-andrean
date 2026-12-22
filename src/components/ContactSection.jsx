@@ -55,7 +55,7 @@ export default function ContactSection({ profile, onToast }) {
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-          className="grid gap-4 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg-elevated)] p-7"
+          className="grid gap-4 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg-elevated)] p-5 sm:p-7"
         >
           <div className="grid gap-1.5">
             <label htmlFor="contactName" className="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-[var(--text-muted)]">
@@ -68,7 +68,7 @@ export default function ContactSection({ profile, onToast }) {
               onChange={(e) => setName(e.target.value)}
               placeholder="Your name"
               required
-              className="w-full rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--bg-subtle)] px-3.5 py-3 text-[0.9rem] transition-colors focus:border-[var(--text)] focus:outline-none"
+              className="w-full rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--bg-subtle)] px-3.5 py-3 text-base transition-colors focus:border-[var(--text)] focus:outline-none sm:text-[0.9rem]"
             />
             {errors.name && (
               <span className="font-mono text-[0.7rem] text-red-500" aria-live="polite">
@@ -88,7 +88,7 @@ export default function ContactSection({ profile, onToast }) {
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@domain.com"
               required
-              className="w-full rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--bg-subtle)] px-3.5 py-3 text-[0.9rem] transition-colors focus:border-[var(--text)] focus:outline-none"
+              className="w-full rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--bg-subtle)] px-3.5 py-3 text-base transition-colors focus:border-[var(--text)] focus:outline-none sm:text-[0.9rem]"
             />
             {errors.email && (
               <span className="font-mono text-[0.7rem] text-red-500" aria-live="polite">
@@ -108,7 +108,7 @@ export default function ContactSection({ profile, onToast }) {
               onChange={(e) => setMessage(e.target.value)}
               placeholder="Tell me about your project..."
               required
-              className="w-full rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--bg-subtle)] px-3.5 py-3 text-[0.9rem] transition-colors focus:border-[var(--text)] focus:outline-none"
+              className="w-full rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--bg-subtle)] px-3.5 py-3 text-base transition-colors focus:border-[var(--text)] focus:outline-none sm:text-[0.9rem]"
             />
             {errors.message && (
               <span className="font-mono text-[0.7rem] text-red-500" aria-live="polite">
@@ -121,7 +121,7 @@ export default function ContactSection({ profile, onToast }) {
             type="submit"
             whileHover={{ y: -2 }}
             whileTap={{ scale: 0.97 }}
-            className="inline-flex w-fit items-center justify-center rounded-full bg-[var(--btn-primary-bg)] px-6 py-3 text-[0.84rem] font-medium text-[var(--btn-primary-text)] transition-colors hover:bg-[var(--btn-hover-bg)]"
+            className="inline-flex min-h-[46px] w-full items-center justify-center rounded-full bg-[var(--btn-primary-bg)] px-6 py-3 text-[0.86rem] font-medium text-[var(--btn-primary-text)] transition-colors hover:bg-[var(--btn-hover-bg)] sm:w-fit sm:text-[0.84rem]"
           >
             Send Message ↗
           </motion.button>

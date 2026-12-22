@@ -23,6 +23,44 @@ export const PROFILE = {
 
 export const PROJECTS = [
   {
+    id: 'Pantau-Rubrik-UPITAS',
+    title: 'PantauRubrik · UPI Tasikmalaya',
+    year: '2026',
+    image: 'assets/aistudio/image_762cec02.png',
+    gallery: [
+      { src: 'assets/aistudio/image_762cec02.png', label: 'HMPGSD XIII · Portal & Jenis Rubrik' },
+      { src: 'assets/pantau-rubrik-home-light.jpg', label: 'Hero & Theme Showcase (Light)' },
+      { src: 'assets/pantau-rubrik-cards.jpg', label: 'Rubric Cards & Workflow' },
+      { src: 'assets/pantau-rubrik-filler.jpg', label: 'Live Scoring Form & Calculator' },
+    ],
+    summary:
+      'Full-stack student committee monitoring platform for Universitas Pendidikan Indonesia featuring dynamic rubric management, real-time automated scoring, photo/PDF evidence uploads, digital signatures, centralized report archiving, and official PDF export.',
+    details:
+      'Built with React 19, TypeScript, Vite 8, Tailwind CSS v4, Motion, Express, Drizzle ORM, PostgreSQL (Supabase / Cloud SQL), Zod, and Firebase Authentication with server-side RS256 JWT verification via node:crypto. Supports weighted and safe custom arithmetic formulas (no eval), admin/pengawas role-based access, immutable rubric snapshots, dark/light theming, jsPDF + AutoTable report generation, unit tests (node:test), and Vercel serverless deployment.',
+    tags: ['TypeScript', 'React', 'PostgreSQL', 'Drizzle ORM', 'Express', 'Firebase Auth'],
+    demoUrl: 'https://pantau-rubrik-upitas.vercel.app',
+    repoUrl: 'https://github.com/dimm26/Pantau-Rubrik-UPITAS',
+  },
+  {
+    id: 'GTS-UPI-Tasikmalaya',
+    title: 'GTS 2027 · IMT UPI Showcase',
+    year: '2026',
+    image: 'assets/gts-upi-cover.jpg',
+    gallery: [
+      { src: 'assets/gts-upi-cover.jpg', label: 'Headquarters & Emotion Deck' },
+      { src: 'assets/gts-upi-faculty.jpg', label: 'Faculty & Program Explorer' },
+      { src: 'assets/gts-upi-schedule.jpg', label: 'SNBP & UTBK-SNBT 2027 Schedule' },
+      { src: 'assets/gts-upi-thanks.jpg', label: '7-Column Closing Slide' },
+    ],
+    summary:
+      'Interactive web presentation for Goes To School (GTS) 2027 by Ikatan Mahasiswa Tasikmalaya (IMT) at Universitas Pendidikan Indonesia, transforming static slides into 23 animated, voice-guided screens covering 9 faculties, 5 regional campuses, 158 study programs, admission schedules, and 13 scholarships.',
+    details:
+      'Built with React 19, Vite 8, TypeScript, Tailwind CSS v4, Framer Motion, and GSAP. Features an Inside Out 2–inspired card-morph deck with a vertical emotion rail, real-time faculty and scholarship filtering, fullscreen lightbox galleries, official SNBP & UTBK-SNBT 2027 timelines, a localStorage Q&A board, and an Express + Gemini TTS voice console (/api/voice) with dual-layer caching and Web Speech API fallback.',
+    tags: ['TypeScript', 'React', 'Tailwind CSS', 'Framer Motion', 'GSAP', 'Express'],
+    demoUrl: 'https://gts-upi-tasikmalaya.vercel.app',
+    repoUrl: 'https://github.com/dimm26/GTS-UPI-Tasikmalaya',
+  },
+  {
     id: 'Robot-Warehouse',
     title: 'Robot Warehouse Simulator',
     year: '2026',
@@ -100,7 +138,7 @@ export const EXPERTISE = [
       'Semantic markup, modular CSS architectures, and framework-free JavaScript for fast, responsive interfaces.',
     details:
       'Building clean, zero-dependency web applications with modular ES6+ JavaScript, responsive CSS Grid/Flexbox layouts, and smooth client-side state handling.',
-    projectIds: ['Raid-Shield-Simulator'],
+    projectIds: ['GTS-UPI-Tasikmalaya', 'Raid-Shield-Simulator'],
   },
   {
     id: 'figma-uiux',
@@ -142,7 +180,7 @@ export const EXPERTISE = [
       'Normalized database schemas, indexing strategies, and analytical SQL queries for reliable data integrity.',
     details:
       'Designing relational schemas, foreign-key constraints, and optimized SQL aggregations supporting transactional POS records and warehouse telemetry.',
-    projectIds: ['POS-System'],
+    projectIds: ['Pantau-Rubrik-UPITAS', 'POS-System'],
   },
   {
     id: 'java-swing',
@@ -170,7 +208,7 @@ export const EXPERTISE = [
       'Reusable component hierarchies, state management, and modern full-stack web workflows.',
     details:
       'Structuring modular React UIs with clean props/state boundaries, responsive layouts, and fast deployment pipelines on Vercel.',
-    projectIds: ['Raid-Shield-Simulator'],
+    projectIds: ['Pantau-Rubrik-UPITAS', 'GTS-UPI-Tasikmalaya', 'Raid-Shield-Simulator'],
   },
   {
     id: 'docker-linux',
@@ -212,7 +250,7 @@ export const EXPERTISE = [
       'Clean branching workflows, pull-request reviews, and repository management across team and solo builds.',
     details:
       'Managing feature branches, resolving merge conflicts, and documenting project architectures clearly across GitHub repositories.',
-    projectIds: ['Robot-Warehouse', 'Raid-Shield-Simulator', 'POS-System'],
+    projectIds: ['Pantau-Rubrik-UPITAS', 'GTS-UPI-Tasikmalaya', 'Robot-Warehouse', 'Raid-Shield-Simulator', 'POS-System'],
   },
 ];
 
@@ -221,15 +259,15 @@ export const HIGHLIGHTS = [
     num: '01',
     title: 'Full-Stack Web & ',
     titleAccent: 'IT Systems',
-    tags: ['HTML5 / CSS3', 'JavaScript', 'Java Swing', 'Git'],
-    desc: 'Building responsive web applications, interactive browser simulations, and structured desktop tools with clean architecture, predictable state management, and reliable deployment.',
+    tags: ['React', 'TypeScript', 'PostgreSQL', 'Express'],
+    desc: 'Building full-stack web applications with relational databases, role-based authentication, automated reporting, and clean architecture deployed on Vercel.',
     deliverables: [
-      'Modular Vanilla JS & React UIs',
-      'Interactive 2D Simulations & Games',
-      'Java Swing & FlatLaf Desktop Apps',
-      'Version Control & Vercel Deployment',
+      'React, TypeScript & Tailwind CSS UIs',
+      'Express REST APIs & Drizzle ORM',
+      'Firebase Auth & Role-Based Access',
+      'PDF Export & Vercel Serverless',
     ],
-    proofId: 'Raid-Shield-Simulator',
+    proofId: 'Pantau-Rubrik-UPITAS',
   },
   {
     num: '02',
@@ -271,7 +309,21 @@ export const HIGHLIGHTS = [
       'Dockerized Dev Environments',
       'Clean Technical Documentation',
     ],
-    proofId: 'Robot-Warehouse',
+    proofId: 'Raid-Shield-Simulator',
+  },
+  {
+    num: '05',
+    title: 'Interactive Web & ',
+    titleAccent: 'Storytelling',
+    tags: ['Framer Motion', 'GSAP', 'Web Audio', 'TTS'],
+    desc: 'Transforming static presentations into animated, multi-slide web showcases with smooth card-morph transitions, search/filter directories, and character voice narration.',
+    deliverables: [
+      'GSAP & Framer Motion Choreography',
+      'Multi-Slide Card-Morph Navigation',
+      'Express TTS & Web Speech Fallback',
+      'Searchable Campus & Schedule Data',
+    ],
+    proofId: 'GTS-UPI-Tasikmalaya',
   },
 ];
 
@@ -289,6 +341,28 @@ export const JOURNEY_STACK = [
   },
   {
     num: '02',
+    category: 'Full-Stack Web & Database',
+    org: 'PantauRubrik · UPI Tasikmalaya',
+    year: '2026',
+    title: 'Full-Stack Platform & Rubric Engine Builder',
+    bullets: [
+      'Built PantauRubrik with React 19, TypeScript, Express, Drizzle ORM, PostgreSQL (Supabase / Cloud SQL), and Firebase Auth with RS256 JWT verification.',
+      'Engineered dynamic rubric scoring with a safe arithmetic parser, evidence uploads, digital signatures, immutable report snapshots, and jsPDF export.',
+    ],
+  },
+  {
+    num: '03',
+    category: 'Interactive Web & Storytelling',
+    org: 'GTS 2027 · IMT UPI Tasikmalaya',
+    year: '2026',
+    title: 'Frontend & Interactive Presentation Builder',
+    bullets: [
+      'Built a 23-slide interactive web showcase in React 19, TypeScript, Tailwind CSS v4, Framer Motion, and GSAP for IMT UPI’s Goes To School 2027 outreach.',
+      'Integrated searchable faculty/program directories, SNBP & UTBK-SNBT 2027 schedules, a localStorage Q&A board, and an Express TTS voice console with Web Speech fallback.',
+    ],
+  },
+  {
+    num: '04',
     category: 'Web & Simulation Engineering',
     org: 'Prototype Raid Shield Simulator & Robot Warehouse',
     year: '2026',
@@ -299,7 +373,7 @@ export const JOURNEY_STACK = [
     ],
   },
   {
-    num: '03',
+    num: '05',
     category: 'UI/UX & Product Design',
     org: 'Rizqi Batik Tasikmalaya · POS System',
     year: '2026',
@@ -310,7 +384,7 @@ export const JOURNEY_STACK = [
     ],
   },
   {
-    num: '04',
+    num: '06',
     category: 'Data Engineering & Pipelines',
     org: 'Python, Pandas, PostgreSQL & Docker',
     year: '2025 — 2026',
